@@ -5,206 +5,309 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>carvalv — The past and future of your car, documented and planned.</title>
   <meta name="description" content="Document your car's past. Plan your car's future. All your maintenance in one place. First 100 users: 1 year free on launch day." />
+  <meta name="theme-color" content="#111110" />
   <meta property="og:title" content="carvalv — The past and future of your car, documented and planned." />
   <meta property="og:description" content="Document your car's past. Plan your car's future. All your maintenance in one place. First 100 users: 1 year free on launch day." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Space+Grotesk:wght@400;500&family=Space+Mono&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --orange: #FF7A1A;
+      --orange-soft: rgba(255,122,26,0.12);
+      --orange-line: rgba(255,122,26,0.32);
       --black: #111110;
-      --black-2: #0D0D0C;
-      --card: #1C1C1A;
+      --black-2: #0B0B0A;
+      --card: #1A1A18;
+      --card-2: #222220;
       --gray: #2E2E2C;
+      --steel: #5C5C5A;
       --white: #F4F2EE;
-      --muted: #666;
-      --dim: #444;
+      --muted: #9A9893;
+      --dim: #6E6C68;
       --red: #FF2D2D;
       --teal: #2EC4B6;
+      --radius: 14px;
+      --max: 1160px;
+      --display: 'Chakra Petch', sans-serif;
+      --body: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
     }
-    html { scroll-behavior: smooth; }
-    body { background: var(--black); color: var(--white); font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
-    html[lang="ar"] body { font-family: 'Cairo', system-ui, sans-serif; }
+    html[lang="ar"] { --display: 'Cairo', sans-serif; --body: 'Cairo', system-ui, sans-serif; --mono: 'Cairo', sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--black); color: var(--white); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { display: block; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* small caps labels: mono in EN, plain Cairo in AR */
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
+    html[lang="ar"] .eyebrow { font-size: 13px; letter-spacing: 0; font-weight: 700; }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; padding: 14px 22px; font-family: var(--display); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform 0.15s, background 0.2s, opacity 0.2s, border-color 0.2s; }
+    html[lang="ar"] .btn { font-weight: 700; }
+    .btn-primary { background: var(--orange); color: var(--black); box-shadow: 0 8px 30px -10px rgba(255,122,26,0.7); }
+    .btn-primary:hover { transform: translateY(-1px); background: #FF8A33; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-ghost { background: transparent; color: var(--white); border: 1px solid var(--gray); }
+    .btn-ghost:hover { border-color: var(--orange); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 8px; box-shadow: none; }
 
     /* LANGUAGE MODAL */
-    .lang-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .lang-modal { background: var(--card); border: 1px solid var(--gray); border-radius: 16px; padding: 40px 36px; max-width: 360px; width: 100%; text-align: center; }
-    .lang-modal-logo { font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .lang-modal-logo svg { width: 36px; height: 36px; }
-    .lang-modal-prompt { font-size: 13px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
-    .lang-modal-prompt strong { display: block; font-size: 17px; color: var(--white); font-weight: 500; margin-bottom: 4px; }
+    .lang-overlay { position: fixed; inset: 0; background: rgba(5,5,4,0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .lang-modal { background: var(--card); border: 1px solid var(--gray); border-radius: 20px; padding: 36px 28px 28px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); }
+    .lang-modal-logo { font-family: 'Chakra Petch', sans-serif; font-size: 26px; font-weight: 600; color: var(--orange); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .lang-modal-prompt { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+    .lang-modal-prompt strong { display: block; font-size: 18px; color: var(--white); font-weight: 600; margin-bottom: 4px; }
     .lang-btns { display: flex; gap: 12px; }
-    .lang-btn { flex: 1; padding: 14px 12px; border-radius: 10px; border: 1px solid var(--gray); background: var(--black); cursor: pointer; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .lang-btn:hover { border-color: var(--orange); background: rgba(255,122,26,0.06); }
-    .lang-btn-label { font-family: 'Chakra Petch', sans-serif; font-size: 15px; color: var(--white); }
-    .lang-btn-sub { font-size: 13px; color: var(--muted); }
+    .lang-btn { flex: 1; padding: 16px 12px; border-radius: 12px; border: 1px solid var(--gray); background: var(--black); color: var(--white); cursor: pointer; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .lang-btn:hover { border-color: var(--orange); background: var(--orange-soft); }
+    .lang-btn-label { font-size: 17px; font-weight: 600; }
+    .lang-btn-sub { font-size: 12px; color: var(--muted); }
 
     /* NAV */
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid var(--gray); position: sticky; top: 0; background: var(--black); z-index: 10; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 0px; font-family: 'Chakra Petch', sans-serif; font-size: 22px; color: var(--orange); text-decoration: none; flex-shrink: 0; }
-    .logo svg { width: 34px; height: 34px; flex-shrink: 0; }
-    .nav-center { display: flex; align-items: center; gap: 16px; }
-    .social-link { color: var(--muted); text-decoration: none; display: flex; align-items: center; transition: color 0.2s; }
-    .social-link:hover { color: var(--orange); }
-    .social-link svg { width: 18px; height: 18px; }
+    nav { position: sticky; top: 0; z-index: 20; background: rgba(17,17,16,0.78); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid rgba(46,46,44,0.7); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .logo { display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 22px; color: var(--orange); text-decoration: none; direction: ltr; }
+    .logo img { width: 40px; height: 40px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
     .nav-right { display: flex; align-items: center; gap: 12px; }
-    .nav-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    html[lang="ar"] .nav-tag { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 11px; }
     .lang-toggle { display: flex; background: var(--card); border: 1px solid var(--gray); border-radius: 8px; overflow: hidden; }
-    .lang-toggle button { padding: 6px 12px; border: none; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; font-family: 'Space Mono', monospace; transition: background 0.15s, color 0.15s; }
-    .lang-toggle button.active { background: var(--orange); color: var(--black); font-weight: 600; }
+    .lang-toggle button { padding: 6px 11px; border: none; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; font-family: 'Space Mono', monospace; transition: background 0.15s, color 0.15s; }
+    .lang-toggle button#btn-ar { font-family: 'Cairo', sans-serif; font-size: 13px; }
+    .lang-toggle button.active { background: var(--orange); color: var(--black); font-weight: 700; }
 
     /* HERO */
-    .hero { padding: 72px 40px 64px; text-align: center; max-width: 680px; margin: 0 auto; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(255,122,26,0.3); background: rgba(255,122,26,0.07); padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
-    html[lang="ar"] .badge { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; }
-    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); animation: pulse 2s infinite; flex-shrink: 0; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    h1 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(44px, 8vw, 68px); line-height: 1.05; font-weight: 600; margin-bottom: 16px; color: var(--white); }
-    html[lang="ar"] h1 { font-family: 'Cairo', sans-serif; font-size: clamp(36px, 7vw, 58px); line-height: 1.25; }
+    .hero { position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(244,242,238,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(244,242,238,0.035) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); border: 1px solid var(--orange-line); background: var(--orange-soft); padding: 7px 14px; border-radius: 100px; margin-bottom: 22px; }
+    html[lang="ar"] .badge { font-size: 13px; letter-spacing: 0; font-weight: 700; }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgba(255,122,26,0.6); animation: ping 2s infinite; flex-shrink: 0; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,122,26,0.55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(255,122,26,0); } }
+    h1 { font-family: var(--display); font-size: clamp(36px, 4.8vw, 58px); line-height: 1.04; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 18px; }
+    html[lang="ar"] h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.3; font-weight: 800; letter-spacing: 0; }
     h1 span { color: var(--orange); }
-    .hero-sub { font-size: 17px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; max-width: 480px; margin-left: auto; margin-right: auto; }
-
-    /* EARLY BIRD BANNER */
-    .early-bird { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,122,26,0.1); border: 1px solid rgba(255,122,26,0.25); border-radius: 10px; padding: 10px 18px; margin-bottom: 28px; max-width: 100%; }
-    .early-bird-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--orange); color: var(--black); padding: 3px 8px; border-radius: 4px; font-weight: 700; flex-shrink: 0; white-space: nowrap; }
-    html[lang="ar"] .early-bird-tag { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 11px; }
-    .early-bird-text { font-size: 13px; color: var(--white); font-weight: 500; }
-    html[lang="ar"] .early-bird-text { font-family: 'Cairo', sans-serif; font-size: 14px; }
+    .hero-sub { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 28px; }
+    html[lang="ar"] .hero-sub { font-size: 19px; }
 
     /* FORM */
-    .form-wrap { max-width: 480px; margin: 0 auto 14px; width: 100%; }
-    .form-fields { background: var(--card); border: 1px solid var(--gray); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .field-label { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 5px; }
-    html[lang="ar"] .field-label { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 11px; text-transform: none; }
-    .form-row { display: flex; gap: 10px; }
-    .phone-prefix { background: var(--black); border: 1px solid var(--gray); border-radius: 8px; padding: 12px 14px; font-family: 'Space Mono', monospace; font-size: 14px; color: var(--muted); white-space: nowrap; flex-shrink: 0; display: flex; align-items: center; }
-    input[type="email"], input[type="tel"], input[type="text"] { flex: 1; width: 100%; background: var(--black); border: 1px solid var(--gray); border-radius: 8px; padding: 12px 16px; font-size: 15px; color: var(--white); font-family: 'Space Grotesk', sans-serif; outline: none; transition: border-color 0.2s; direction: ltr; min-width: 0; }
-    input[type="email"]:focus, input[type="tel"]:focus, input[type="text"]:focus { border-color: var(--orange); }
+    .form-card { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--gray); border-radius: 18px; padding: 18px; max-width: 520px; box-shadow: 0 24px 60px -30px rgba(0,0,0,0.9); }
+    .form-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .form-card-title { font-family: var(--display); font-weight: 600; font-size: 16px; }
+    .spots { font-family: var(--mono); font-size: 11px; color: var(--orange); background: var(--orange-soft); border: 1px solid var(--orange-line); padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+    html[lang="ar"] .spots { font-size: 12px; font-weight: 700; }
+    .form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    html[lang="ar"] .field label { font-size: 13px; letter-spacing: 0; text-transform: none; }
+    .phone-row { display: flex; gap: 8px; direction: ltr; }
+    .phone-prefix { background: var(--black); border: 1px solid var(--gray); border-radius: 10px; padding: 0 12px; font-family: 'Space Mono', monospace; font-size: 14px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; }
+    input[type="email"], input[type="tel"], input[type="text"], select { width: 100%; min-width: 0; background: var(--black); border: 1px solid var(--gray); border-radius: 10px; padding: 13px 14px; font-size: 15px; color: var(--white); font-family: 'Space Grotesk', sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    input[type="email"], input[type="tel"] { direction: ltr; }
+    html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"] { text-align: right; }
+    input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
     input::placeholder { color: var(--dim); }
-    select { width: 100%; background: var(--black); border: 1px solid var(--gray); border-radius: 8px; padding: 12px 16px; font-size: 15px; color: var(--white); font-family: 'Space Grotesk', sans-serif; outline: none; transition: border-color 0.2s; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-    html[dir="rtl"] select { background-position: left 14px center; }
-    select:focus { border-color: var(--orange); }
-    select option { background: var(--black); color: var(--white); }
-    .btn-join { width: 100%; background: var(--orange); color: var(--black); border: none; border-radius: 8px; padding: 14px 24px; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer; transition: opacity 0.2s; margin-top: 2px; }
-    html[lang="ar"] .btn-join { font-family: 'Cairo', sans-serif; }
-    .btn-join:hover { opacity: 0.88; }
-    .btn-join:disabled { opacity: 0.5; cursor: not-allowed; }
-    .form-hint { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 0.05em; text-align: center; margin-top: 10px; }
-    html[lang="ar"] .form-hint { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; }
-    .form-msg { text-align: center; margin-top: 12px; font-size: 14px; min-height: 20px; }
+    select { cursor: pointer; appearance: none; -webkit-appearance: none; padding-inline-end: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9893' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+    html[dir="rtl"] select { background-position: left 14px center; font-family: 'Cairo', sans-serif; }
+    select option, select optgroup { background: var(--black); color: var(--white); }
+    #other-brand { margin-top: 8px; }
+    .form-card .btn-primary { width: 100%; margin-top: 14px; padding: 15px 22px; font-size: 17px; }
+    .form-msg { text-align: center; margin-top: 12px; font-size: 14px; min-height: 0; }
+    .form-msg:empty { margin-top: 0; }
     .form-msg.success { color: var(--teal); }
     .form-msg.error { color: var(--red); }
+    .form-hint { font-size: 13px; color: var(--dim); margin-top: 14px; max-width: 520px; }
+    .form-hint b { color: var(--muted); font-weight: 600; }
+    .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+    .trust span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+    .trust svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; }
+
+    /* PHONE MOCKUP */
+    .phone-stage { position: relative; display: flex; justify-content: center; }
+    .phone-stage::before { content: ""; position: absolute; width: 420px; height: 420px; top: 50%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,122,26,0.28), transparent 65%); filter: blur(10px); pointer-events: none; }
+    .phone { position: relative; width: 300px; height: 612px; background: var(--black); border: 1px solid #3A3A37; border-radius: 46px; padding: 14px; box-shadow: 0 0 0 7px #181816, 0 40px 90px -30px rgba(0,0,0,0.95); }
+    .phone-screen { height: 100%; background: var(--black); border-radius: 34px; overflow: hidden; padding: 40px 14px 14px; position: relative; display: flex; flex-direction: column; }
+    .phone-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; background: #000; border-radius: 20px; }
+    .ph-car { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+    html[lang="ar"] .ph-car { font-size: 11px; letter-spacing: 0; }
+    .ph-title { font-family: var(--display); font-weight: 700; font-size: 19px; margin: 2px 0 6px; }
+    .ph-km { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .ph-km b { font-family: 'Space Mono', monospace; font-weight: 400; color: var(--orange); font-size: 15px; }
+    .ph-pill { font-size: 10px; font-weight: 700; background: var(--orange); color: var(--black); padding: 2px 8px; border-radius: 20px; }
+    .ph-alert { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--red); background: rgba(255,45,45,0.1); border: 1px solid rgba(255,45,45,0.3); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+    .ph-list { display: flex; flex-direction: column; gap: 7px; }
+    .ph-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--gray); border-radius: 11px; padding: 9px 11px; border-inline-start: 3px solid var(--c); }
+    .ph-name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+    .ph-sub { font-family: var(--mono); font-size: 9.5px; color: var(--dim); }
+    html[lang="ar"] .ph-sub { font-size: 11px; }
+    .ph-tag { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); padding: 3px 7px; border-radius: 5px; white-space: nowrap; }
+    html[lang="ar"] .ph-tag { font-size: 10px; letter-spacing: 0; }
+    .ph-tabs { margin-top: auto; display: flex; justify-content: space-around; border-top: 1px solid var(--gray); padding-top: 10px; }
+    .ph-tabs span { width: 22px; height: 4px; border-radius: 4px; background: var(--gray); }
+    .ph-tabs span:first-child { background: var(--orange); }
+    .notif { position: absolute; top: -26px; inset-inline-start: -64px; width: 260px; background: rgba(34,34,32,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #3A3A37; border-radius: 16px; padding: 11px 13px; display: flex; gap: 10px; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.9); animation: float 5s ease-in-out infinite; }
+    .notif img { width: 30px; height: 30px; border-radius: 8px; background: var(--black); padding: 3px; flex-shrink: 0; }
+    .notif-app { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+    .notif-text { font-size: 12.5px; line-height: 1.4; font-weight: 500; }
+    .chip { position: absolute; bottom: 70px; inset-inline-end: -40px; background: var(--card-2); border: 1px solid var(--gray); border-radius: 12px; padding: 10px 13px; display: flex; align-items: center; gap: 9px; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.9); animation: float 6s ease-in-out -2s infinite; }
+    .chip svg { width: 18px; height: 18px; color: var(--teal); }
+    .chip-t { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .chip-s { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
     /* STATS */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray); }
-    .stat { padding: 28px 24px; text-align: center; border-right: 1px solid var(--gray); }
-    html[dir="rtl"] .stat { border-right: none; border-left: 1px solid var(--gray); }
-    html[dir="rtl"] .stat:last-child { border-left: none; }
-    .stat:last-child { border-right: none; }
-    .stat-num { font-family: 'Chakra Petch', sans-serif; font-size: 30px; font-weight: 600; color: var(--orange); margin-bottom: 5px; }
-    .stat-label { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-    html[lang="ar"] .stat-label { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; text-transform: none; }
+    .stats { border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray); background: var(--black-2); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .stat { padding: 34px 24px; text-align: center; }
+    .stat + .stat { border-inline-start: 1px solid var(--gray); }
+    .stat-num { direction: ltr; unicode-bidi: isolate; font-family: 'Chakra Petch', sans-serif; font-size: 36px; font-weight: 700; color: var(--orange); line-height: 1.1; margin-bottom: 6px; }
+    .stat-label { font-size: 14px; color: var(--muted); }
+
+    /* SECTIONS */
+    section.block { padding: 104px 0; }
+    .sec-head { max-width: 640px; margin-bottom: 48px; }
+    .sec-head.center { margin-inline: auto; text-align: center; }
+    h2 { font-family: var(--display); font-size: clamp(30px, 3.8vw, 44px); line-height: 1.1; font-weight: 700; margin-top: 12px; }
+    html[lang="ar"] h2 { line-height: 1.35; font-weight: 800; }
+    .sec-sub { color: var(--muted); font-size: 17px; margin-top: 14px; }
+
+    /* STEPS */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step { position: relative; background: var(--card); border: 1px solid var(--gray); border-radius: var(--radius); padding: 28px 24px; }
+    .step-num { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--orange); border: 1px solid var(--orange-line); background: var(--orange-soft); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .step h3, .feat h3 { font-family: var(--display); font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+    html[lang="ar"] .step h3, html[lang="ar"] .feat h3 { font-weight: 700; }
+    .step p, .feat p { color: var(--muted); font-size: 15px; }
 
     /* FEATURES */
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--gray); }
-    .feat { padding: 36px 28px; border-right: 1px solid var(--gray); }
-    html[dir="rtl"] .feat { border-right: none; border-left: 1px solid var(--gray); }
-    html[dir="rtl"] .feat:last-child { border-left: none; }
-    .feat:last-child { border-right: none; }
-    .feat-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--card); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--orange); }
-    .feat-icon svg { width: 20px; height: 20px; }
-    .feat-title { font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
-    html[lang="ar"] .feat-title { font-family: 'Cairo', sans-serif; font-size: 16px; }
-    .feat-body { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .features-sec { background: var(--black-2); border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray); }
+    .feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .feat { background: var(--card); border: 1px solid var(--gray); border-radius: var(--radius); padding: 28px; display: flex; gap: 18px; transition: border-color 0.2s; }
+    .feat:hover { border-color: var(--orange-line); }
+    .feat-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--orange-soft); color: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .feat-icon svg { width: 22px; height: 22px; }
 
-    /* PREVIEW */
-    .preview { background: var(--black-2); border-bottom: 1px solid var(--gray); padding: 48px 40px; text-align: center; }
-    .preview-label { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 28px; }
-    html[lang="ar"] .preview-label { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; text-transform: none; }
-    .cards-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .app-card { background: var(--card); border: 1px solid var(--gray); border-radius: 12px; padding: 18px 20px; width: 180px; text-align: left; flex-shrink: 0; }
-    html[dir="rtl"] .app-card { text-align: right; }
-    .app-card.overdue { border-color: rgba(255,45,45,0.35); }
-    .app-card.due-soon { border-color: rgba(255,122,26,0.35); }
-    .app-card.good { border-color: rgba(46,196,182,0.25); }
-    .card-state { display: flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
-    html[lang="ar"] .card-state { font-family: 'Cairo', sans-serif; font-size: 11px; letter-spacing: 0; text-transform: none; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .card-name { font-family: 'Chakra Petch', sans-serif; font-size: 15px; color: var(--white); margin-bottom: 3px; }
-    html[lang="ar"] .card-name { font-family: 'Cairo', sans-serif; font-size: 14px; }
-    .card-km { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
-    html[lang="ar"] .card-km { font-family: 'Cairo', sans-serif; font-size: 12px; }
+    /* PRICING */
+    .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .price { background: var(--card); border: 1px solid var(--gray); border-radius: 18px; padding: 28px 26px; display: flex; flex-direction: column; }
+    .price.hot { background: linear-gradient(180deg, rgba(255,122,26,0.14), rgba(255,122,26,0.03) 55%), var(--card); border-color: var(--orange); position: relative; }
+    .price-tag { align-self: flex-start; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--orange); color: var(--black); padding: 4px 9px; border-radius: 6px; font-weight: 700; margin-bottom: 16px; }
+    html[lang="ar"] .price-tag { font-size: 12px; letter-spacing: 0; }
+    .price-name { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+    .price.hot .price-name { color: var(--white); }
+    .price-amt { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .price-amt b { font-family: 'Chakra Petch', sans-serif; font-size: 40px; font-weight: 700; line-height: 1; }
+    html[lang="ar"] .price-amt b { font-family: 'Cairo', sans-serif; font-weight: 800; }
+    .price-amt span { color: var(--muted); font-size: 15px; }
+    .price-note { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .price ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+    .price li { display: flex; gap: 10px; font-size: 14px; }
+    .price li::before { content: ""; width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; background: var(--teal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat; }
+    .price .btn { margin-top: auto; width: 100%; }
+
+    /* FAQ */
+    .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq details { background: var(--card); border: 1px solid var(--gray); border-radius: var(--radius); padding: 0 22px; transition: border-color 0.2s; }
+    .faq details[open] { border-color: var(--orange-line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 20px 0; font-family: var(--display); font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-family: 'Space Mono', monospace; color: var(--orange); font-size: 20px; transition: transform 0.2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--muted); font-size: 15px; padding-bottom: 20px; margin-top: -4px; }
+    .faq details p a { color: var(--orange); }
+
+    /* FINAL CTA */
+    .cta-band { padding: 0 0 104px; }
+    .cta-box { position: relative; overflow: hidden; border-radius: 24px; background: var(--orange); color: var(--black); padding: 64px 40px; text-align: center; }
+    .cta-box::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,0.28), transparent 45%), radial-gradient(circle at 10% 100%, rgba(0,0,0,0.18), transparent 50%); pointer-events: none; }
+    .cta-box h2 { color: var(--black); margin: 0 auto 12px; max-width: 720px; position: relative; }
+    .cta-box p { font-size: 17px; max-width: 520px; margin: 0 auto 28px; opacity: 0.8; position: relative; }
+    .cta-box .btn { background: var(--black); color: var(--white); position: relative; }
+    .cta-box .btn:hover { transform: translateY(-1px); background: #000; }
 
     /* FOOTER */
-    footer { padding: 24px 40px; border-top: 1px solid var(--gray); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .footer-logo { font-family: 'Chakra Petch', sans-serif; font-size: 16px; color: var(--orange); }
-    .footer-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .footer-copy { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); }
-    html[lang="ar"] .footer-copy { font-family: 'Cairo', sans-serif; font-size: 11px; letter-spacing: 0; }
-    .footer-rudci { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); text-decoration: none; transition: color 0.2s; }
-    .footer-rudci:hover { color: var(--orange); }
-    html[lang="ar"] .footer-rudci { font-family: 'Cairo', sans-serif; font-size: 11px; }
+    footer { border-top: 1px solid var(--gray); padding: 36px 0; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .foot-left { display: flex; flex-direction: column; gap: 6px; }
+    .foot-copy { font-size: 13px; color: var(--dim); }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--orange); }
+    .socials { display: flex; gap: 10px; }
+    .social-link { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--gray); display: flex; align-items: center; justify-content: center; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .social-link:hover { color: var(--orange); border-color: var(--orange-line); }
+    .social-link svg { width: 17px; height: 17px; }
 
     /* RESPONSIVE */
-    @media (max-width: 700px) {
-      nav { padding: 12px 16px; gap: 10px; }
-      .logo { font-size: 18px; }
-      .logo svg { width: 28px; height: 28px; }
-      .nav-center { gap: 12px; }
-      .nav-tag { display: none; }
-      .hero { padding: 40px 20px 40px; }
-      .early-bird { flex-direction: column; text-align: center; gap: 6px; }
-      .form-wrap { padding: 0 4px; }
-      .form-row { flex-direction: column; gap: 8px; }
-      .phone-prefix { width: 100%; justify-content: center; }
-      .stats { grid-template-columns: 1fr; }
-      .stat { border-right: none; border-left: none; border-bottom: 1px solid var(--gray); }
-      .stat:last-child { border-bottom: none; }
-      .features { grid-template-columns: 1fr; }
-      .feat { border-right: none; border-left: none; border-bottom: 1px solid var(--gray); }
-      .feat:last-child { border-bottom: none; }
-      .preview { padding: 36px 16px; }
-      .cards-row { gap: 10px; }
-      .app-card { width: calc(50% - 5px); min-width: 140px; padding: 14px 16px; }
-      footer { padding: 20px 16px; flex-direction: column; align-items: center; text-align: center; }
-      .footer-mid { align-items: center; }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; padding-bottom: 72px; }
+      .hero-copy { text-align: center; }
+      .hero-sub, .form-card, .form-hint { margin-inline: auto; }
+      .form-card { text-align: start; }
+      .trust { justify-content: center; }
+      .steps, .prices { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+      .price.hot { order: -1; }
+      .feats { grid-template-columns: 1fr; }
     }
-
-    @media (max-width: 400px) {
-      nav { padding: 10px 12px; }
-      .logo span { display: none; }
-      .hero { padding: 32px 16px 36px; }
-      h1 { font-size: 38px; }
-      .app-card { width: 100%; }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .nav-inner { height: 60px; }
+      .logo img { width: 34px; height: 34px; }
+      .nav-cta { display: none; }
+      .form-fields { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat { padding: 24px; }
+      .stat + .stat { border-inline-start: none; border-top: 1px solid var(--gray); }
+      section.block { padding: 72px 0; }
+      .sec-head { margin-bottom: 32px; }
+      .feat { padding: 22px; }
+      .phone { transform: scale(0.9); margin: -30px 0; }
+      .phone-stage { padding-top: 64px; }
+      .notif { inset-inline-start: 0; top: 0; width: 240px; }
+      .badge { font-size: 9.5px; letter-spacing: 0.05em; padding: 6px 12px; }
+      html[lang="ar"] .badge { font-size: 12px; }
+      .chip { inset-inline-end: -4px; bottom: 60px; }
+      .cta-box { padding: 48px 22px; border-radius: 20px; }
+      .cta-band { padding-bottom: 72px; }
+      .foot { flex-direction: column; text-align: center; }
+      .foot-left { align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
   <!-- LANGUAGE MODAL -->
-  <div class="lang-overlay" id="lang-overlay" role="dialog" aria-modal="true">
+  <div class="lang-overlay" id="lang-overlay" role="dialog" aria-modal="true" aria-label="Choose your language">
     <div class="lang-modal">
       <div class="lang-modal-logo">
-        <img src="symbol-dark.png" alt="carvalv" style="width:36px;height:36px;object-fit:contain;" />
+        <img src="symbol-dark.png" alt="" style="width:40px;height:40px;object-fit:contain;" />
         carvalv
       </div>
       <p class="lang-modal-prompt">
-        <strong>Choose your language · اختار لغتك</strong>
-        English or Arabic? / عربي ولا إنجليزي؟
+        <strong>Choose your language · <span style="font-family:'Cairo',sans-serif">اختار لغتك</span></strong>
+        English or Arabic? / <span style="font-family:'Cairo',sans-serif">عربي ولا إنجليزي؟</span>
       </p>
       <div class="lang-btns">
-        <button class="lang-btn" onclick="setLang('en')" aria-label="English">
-          <span class="lang-btn-label">English</span>
-          <span class="lang-btn-sub" style="font-family:'Cairo',sans-serif;">إنجليزي</span>
-        </button>
         <button class="lang-btn" onclick="setLang('ar')" aria-label="العربية">
-          <span style="font-family:'Cairo',sans-serif;font-size:16px;color:var(--white);font-weight:600;">العربية</span>
-          <span class="lang-btn-sub" style="font-family:'Space Mono',monospace;font-size:11px;">Arabic</span>
+          <span class="lang-btn-label" style="font-family:'Cairo',sans-serif;">العربية</span>
+          <span class="lang-btn-sub">Arabic</span>
+        </button>
+        <button class="lang-btn" onclick="setLang('en')" aria-label="English">
+          <span class="lang-btn-label" style="font-family:'Space Grotesk',sans-serif;">English</span>
+          <span class="lang-btn-sub" style="font-family:'Cairo',sans-serif;">إنجليزي</span>
         </button>
       </div>
     </div>
@@ -212,193 +315,261 @@
 
   <!-- NAV -->
   <nav>
-    <a href="/" class="logo" aria-label="carvalv home">
-      <img src="symbol-dark.png" alt="" aria-hidden="true" style="width:52px;height:52px;object-fit:contain;" />
-      <span>carvalv</span>
-    </a>
-    <div class="nav-center">
-      <a href="https://www.instagram.com/carvalv.app?igsh=MTZ4em1lMW5xM2lyZw==" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+    <div class="wrap nav-inner">
+      <a href="/" class="logo" aria-label="carvalv home">
+        <img src="symbol-dark.png" alt="" aria-hidden="true" />
+        <span>carvalv</span>
       </a>
-      <a href="https://www.facebook.com/share/1DmiPVyddZ/?mibextid=wwXIfr" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@carvalv.app?is_from_webapp=1&sender_device=pc" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-      </a>
-    </div>
-    <div class="nav-right">
-      <span class="nav-tag" id="nav-tag">Coming Soon · Egypt</span>
-      <div class="lang-toggle" role="group" aria-label="Language toggle">
-        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-ar" onclick="setLang('ar')">ع</button>
+      <div class="nav-links">
+        <a href="#how" data-i18n="navHow">How it works</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-ar" onclick="setLang('ar')">ع</button>
+        </div>
+        <a href="#join" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">Join waitlist</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <section class="hero">
-      <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="badge-text">Launch day offer — 1 year free for the first 100 users</span></div>
-      <h1 id="hero-h1">The past and future of your car <span>maintenance</span> —<br>documented and planned.</h1>
-      <p class="hero-sub" id="hero-sub">Your maintenance history. Your service reminders. Your car, protected. All in one app.</p>
+    <!-- HERO -->
+    <section class="hero" id="join">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="badge">Launch day offer — 1 year free for the first 100 users</span></div>
+          <h1 data-i18n-html="h1">The past and future of your car <span>maintenance</span> —<br>documented and planned.</h1>
+          <p class="hero-sub" data-i18n="sub">Your maintenance history. Your service reminders. Your car, protected. All in one app.</p>
 
-      <div class="early-bird" id="early-bird-banner">
-        <span class="early-bird-tag" id="early-bird-tag">Early access</span>
-        <span class="early-bird-text" id="early-bird-text">Join the waitlist — get 1 year free when the app launches</span>
-      </div>
-
-      <div class="form-wrap">
-        <form id="waitlist-form" novalidate>
-          <div class="form-fields">
-            <div>
-              <div class="field-label" id="label-email">Email</div>
-              <input type="email" id="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address" />
+          <div class="form-card">
+            <div class="form-card-head">
+              <span class="form-card-title" data-i18n="formTitle">Join the waitlist</span>
+              <span class="spots" data-i18n="spots">Only 100 spots</span>
             </div>
-            <div>
-              <div class="field-label" id="label-phone">Phone number (WhatsApp for alerts)</div>
-
-              <div class="form-row">
-                <span class="phone-prefix">🇪🇬 +20</span>
-                <input type="tel" id="phone" placeholder="010 xxxx xxxx" autocomplete="tel" aria-label="Phone number" />
+            <form id="waitlist-form" novalidate>
+              <div class="form-fields">
+                <div class="field full">
+                  <label for="email" data-i18n="labelEmail">Email</label>
+                  <input type="email" id="email" placeholder="your@email.com" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="phone" data-i18n="labelPhone">WhatsApp number</label>
+                  <div class="phone-row">
+                    <span class="phone-prefix">🇪🇬 +20</span>
+                    <input type="tel" id="phone" placeholder="010 xxxx xxxx" autocomplete="tel-national" inputmode="tel" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="car-brand" data-i18n="labelBrand">Car brand</label>
+                  <select id="car-brand" onchange="handleBrandChange(this.value)">
+                    <option value="" disabled selected data-i18n="brandPlaceholder">Select your brand</option>
+                    <optgroup label="Most popular in Egypt" data-i18n-label="grpPopular">
+                      <option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Mitsubishi</option><option>Chevrolet</option><option>Suzuki</option><option>MG</option><option>Lada</option><option>Skoda</option><option>Peugeot</option><option>Renault</option><option>Fiat</option>
+                    </optgroup>
+                    <optgroup label="European" data-i18n-label="grpEuropean">
+                      <option>BMW</option><option>Mercedes-Benz</option><option>Volkswagen</option><option>Audi</option><option>Opel</option><option>Citroën</option><option>Alfa Romeo</option><option>Volvo</option><option>SEAT</option><option>CUPRA</option><option>Dacia</option><option>Porsche</option><option>Land Rover</option><option>Jaguar</option><option>Mini</option>
+                    </optgroup>
+                    <optgroup label="Asian" data-i18n-label="grpAsian">
+                      <option>Honda</option><option>Mazda</option><option>Subaru</option><option>Isuzu</option><option>Lexus</option><option>Infiniti</option><option>Geely</option><option>BYD</option><option>Chery</option><option>Haval</option><option>BAIC</option><option>JAC</option><option>Dongfeng</option><option>Great Wall</option><option>Lifan</option><option>Brilliance</option><option>Changan</option><option>GAC</option><option>Jetour</option><option>OMODA</option><option>Exeed</option><option>Tank</option>
+                    </optgroup>
+                    <optgroup label="American" data-i18n-label="grpAmerican">
+                      <option>Ford</option><option>Jeep</option><option>Dodge</option><option>Cadillac</option><option>RAM</option><option>GMC</option>
+                    </optgroup>
+                    <optgroup label="Iranian" data-i18n-label="grpIranian">
+                      <option>Saipa</option><option>Iran Khodro</option>
+                    </optgroup>
+                    <option value="Other" data-i18n="brandOther">Other (type below)</option>
+                  </select>
+                  <input type="text" id="other-brand" placeholder="Type your car brand" data-i18n-ph="otherBrandPlaceholder" style="display:none;" aria-label="Car brand" />
+                </div>
               </div>
-            </div>
-            <div>
-              <div class="field-label" id="label-brand">Car brand</div>
-              <select id="car-brand" aria-label="Car brand" onchange="handleBrandChange(this.value)">
-                <option value="" disabled selected id="brand-placeholder">Select your car brand</option>
-                <optgroup label="Most popular in Egypt">
-                  <option>Toyota</option>
-                  <option>Hyundai</option>
-                  <option>Kia</option>
-                  <option>Nissan</option>
-                  <option>Mitsubishi</option>
-                  <option>Chevrolet</option>
-                  <option>Suzuki</option>
-                  <option>MG</option>
-                  <option>Lada</option>
-                  <option>Skoda</option>
-                  <option>Peugeot</option>
-                  <option>Renault</option>
-                  <option>Fiat</option>
-                </optgroup>
-                <optgroup label="European">
-                  <option>BMW</option>
-                  <option>Mercedes-Benz</option>
-                  <option>Volkswagen</option>
-                  <option>Audi</option>
-                  <option>Opel</option>
-                  <option>Citroën</option>
-                  <option>Alfa Romeo</option>
-                  <option>Volvo</option>
-                  <option>SEAT</option>
-                  <option>Dacia</option>
-                  <option>Porsche</option>
-                  <option>Land Rover</option>
-                  <option>Jaguar</option>
-                  <option>Mini</option>
-                </optgroup>
-                <optgroup label="Asian">
-                  <option>Honda</option>
-                  <option>Mazda</option>
-                  <option>Subaru</option>
-                  <option>Isuzu</option>
-                  <option>Lexus</option>
-                  <option>Infiniti</option>
-                  <option>Geely</option>
-                  <option>BYD</option>
-                  <option>Chery</option>
-                  <option>Haval</option>
-                  <option>BAIC</option>
-                  <option>JAC</option>
-                  <option>Dongfeng</option>
-                  <option>Great Wall</option>
-                  <option>Lifan</option>
-                  <option>Brilliance</option>
-                  <option>Changan</option>
-                  <option>GAC</option>
-                  <option>Jetour</option>
-                  <option>OMODA</option>
-                  <option>Exeed</option>
-                  <option>Tank</option>
-                </optgroup>
-                <optgroup label="American">
-                  <option>Ford</option>
-                  <option>Jeep</option>
-                  <option>Dodge</option>
-                  <option>Cadillac</option>
-                  <option>RAM</option>
-                  <option>GMC</option>
-                </optgroup>
-                <optgroup label="Iranian">
-                  <option>Saipa</option>
-                  <option>Iran Khodro</option>
-                </optgroup>
-                <option value="Other">Other (type below)</option>
-              </select>
-              <input type="text" id="other-brand" placeholder="Type your car brand" style="display:none; margin-top:8px;" aria-label="Custom car brand" />
-            </div>
-            <button type="submit" class="btn-join" id="submit-btn">Get 1 year free</button>
+              <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="submitBtn">Get 1 year free</button>
+            </form>
+            <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
           </div>
-        </form>
-        <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
+          <p class="form-hint" data-i18n-html="hint"><b>First 100 users: 1 year free</b> on launch day. Everyone else: 3-month free trial.</p>
+          <div class="trust">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Arabic + English</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Every brand in Egypt</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust3">We never sell your data</span></span>
+          </div>
+        </div>
+
+        <!-- Phone mockup -->
+        <div class="phone-stage" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="ph-car" data-i18n="phCar">Hyundai Elantra · 2021</div>
+              <div class="ph-title" data-i18n="phTitle">Your car's status</div>
+              <div class="ph-km"><b data-i18n="phKm">48,200 km</b><span class="ph-pill" data-i18n="phLog">Log km</span></div>
+              <div class="ph-alert"><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span><span data-i18n="phAlert">2 overdue · 1 due soon</span></div>
+              <div class="ph-list">
+                <div class="ph-item" style="--c:var(--red)"><div><div class="ph-name" data-i18n="ph1">Engine oil change</div><div class="ph-sub" data-i18n="ph1s">Overdue by 1,200 km</div></div><span class="ph-tag" data-i18n="tagOver">Overdue</span></div>
+                <div class="ph-item" style="--c:var(--red)"><div><div class="ph-name" data-i18n="ph2">Spark plugs</div><div class="ph-sub" data-i18n="ph2s">Overdue by 3,500 km</div></div><span class="ph-tag" data-i18n="tagOver">Overdue</span></div>
+                <div class="ph-item" style="--c:var(--orange)"><div><div class="ph-name" data-i18n="ph3">Brake fluid</div><div class="ph-sub" data-i18n="ph3s">Due in 800 km · ~14 days</div></div><span class="ph-tag" data-i18n="tagSoon">Due soon</span></div>
+                <div class="ph-item" style="--c:var(--teal)"><div><div class="ph-name" data-i18n="ph4">Air filter</div><div class="ph-sub" data-i18n="ph4s">Due in 4,500 km</div></div><span class="ph-tag" data-i18n="tagGood">Good</span></div>
+                <div class="ph-item" style="--c:var(--teal)"><div><div class="ph-name" data-i18n="ph5">Tire rotation</div><div class="ph-sub" data-i18n="ph5s">Due in 9,800 km</div></div><span class="ph-tag" data-i18n="tagGood">Good</span></div>
+              </div>
+              <div class="ph-tabs"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="notif">
+            <img src="symbol-dark.png" alt="" />
+            <div>
+              <div class="notif-app"><span>carvalv</span><span data-i18n="notifNow">now</span></div>
+              <div class="notif-text" data-i18n="notifText">Oil change is 1,200 km overdue. Book it before your engine pays for it.</div>
+            </div>
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <div><div class="chip-t" data-i18n="chipT">Service logged</div><div class="chip-s" data-i18n="chipS">Receipt saved · 650 EGP</div></div>
+          </div>
+        </div>
       </div>
-      <p class="form-hint" id="form-hint">Your car's entire maintenance history. Your upcoming services. Your resale value protected. First 100 users: 1 year free on launch day. Everyone else: 3-month free trial.</p>
     </section>
 
+    <!-- STATS -->
     <div class="stats">
-      <div class="stat"><div class="stat-num">11M+</div><div class="stat-label" id="stat-1">Licensed vehicles in Egypt</div></div>
-      <div class="stat"><div class="stat-num">29.99 EGP</div><div class="stat-label" id="stat-2">Per month · First 100 users: 1 year free</div></div>
-      <div class="stat"><div class="stat-num" id="stat-3-num">80%</div><div class="stat-label" id="stat-3">of breakdowns are preventable with regular maintenance</div></div>
-    </div>
-
-    <div class="features">
-      <div class="feat">
-        <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <div class="feat-title" id="feat-1-title">Know when</div>
-        <p class="feat-body" id="feat-1-body">See what your car needs next · Get alerts by mileage &amp; time — know before your engine suffers.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-        <div class="feat-title" id="feat-2-title">Know what</div>
-        <p class="feat-body" id="feat-2-body">Keep your full maintenance record · Every oil change you did. Every part you replaced. Proof in your pocket.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="feat-title" id="feat-3-title">Stay ahead</div>
-        <p class="feat-body" id="feat-3-body">Your car, protected both ways · Your maintenance history proven. Your future services planned. Your resale value maximized.</p>
+      <div class="wrap stats-grid">
+        <div class="stat"><div class="stat-num">11M+</div><div class="stat-label" data-i18n="stat1">Licensed vehicles in Egypt</div></div>
+        <div class="stat"><div class="stat-num">80%</div><div class="stat-label" data-i18n="stat2">of breakdowns are preventable with regular maintenance</div></div>
+        <div class="stat"><div class="stat-num">100</div><div class="stat-label" data-i18n="stat3">spots for 1 year free</div></div>
       </div>
     </div>
 
-    <div class="preview">
-      <p class="preview-label" id="preview-label">App preview</p>
-      <div class="cards-row">
-        <div class="app-card overdue">
-          <div class="card-state" style="color:#FF2D2D"><span class="dot" style="background:#FF2D2D" aria-hidden="true"></span><span id="card-1-state">Overdue</span></div>
-          <div class="card-name" id="card-1-name">Your timing belt</div>
-          <div class="card-km" id="card-1-km">Overdue by 1,200 km · Don't wait — protect your engine</div>
+    <!-- HOW IT WORKS -->
+    <section class="block" id="how">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow" data-i18n="howEyebrow">How it works</div>
+          <h2 data-i18n="howTitle">Three steps. Your car, under control.</h2>
         </div>
-        <div class="app-card due-soon">
-          <div class="card-state" style="color:#FF7A1A"><span class="dot" style="background:#FF7A1A" aria-hidden="true"></span><span id="card-2-state">Due soon</span></div>
-          <div class="card-name" id="card-2-name">Your fuel filter</div>
-          <div class="card-km" id="card-2-km">Due in 400 km · Schedule it before it's too late</div>
-        </div>
-        <div class="app-card good">
-          <div class="card-state" style="color:#2EC4B6"><span class="dot" style="background:#2EC4B6" aria-hidden="true"></span><span id="card-3-state">Good</span></div>
-          <div class="card-name" id="card-3-name">Your spark plugs</div>
-          <div class="card-km" id="card-3-km">Good for 2,400 km more · You're covered</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3 data-i18n="s1t">Add your car</h3><p data-i18n="s1b">Brand, model, year and mileage. We load its maintenance schedule for you.</p></div>
+          <div class="step"><div class="step-num">02</div><h3 data-i18n="s2t">Get reminded</h3><p data-i18n="s2b">Alerts by kilometres and by time, so you know before something breaks.</p></div>
+          <div class="step"><div class="step-num">03</div><h3 data-i18n="s3t">Keep the proof</h3><p data-i18n="s3b">Log every service with its cost and receipt photo. Your car's full history, ready when you sell.</p></div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="block features-sec" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow" data-i18n="featEyebrow">Features</div>
+          <h2 data-i18n="featTitle">Know when. Know what. Stay ahead.</h2>
+        </div>
+        <div class="feats">
+          <div class="feat">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><h3 data-i18n="f1t">Know when</h3><p data-i18n="f1b">See what your car needs next and exactly when, by mileage and by time. Know before your engine suffers.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+            <div><h3 data-i18n="f2t">Know what</h3><p data-i18n="f2b">Every oil change you did. Every part you replaced. Your full maintenance record, in your pocket.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <div><h3 data-i18n="f3t">Snap the receipt</h3><p data-i18n="f3b">Take a photo of your service receipt and the app fills in the details for you.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h3 data-i18n="f4t">Stay ahead</h3><p data-i18n="f4b">Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="sec-head center">
+          <div class="eyebrow" data-i18n="priceEyebrow">Pricing</div>
+          <h2 data-i18n="priceTitle">Simple pricing. No surprises.</h2>
+          <p class="sec-sub" data-i18n="priceSub">Every plan starts with a 3-month free trial. Cancel anytime.</p>
+        </div>
+        <div class="prices">
+          <div class="price">
+            <div class="price-name" data-i18n="pMonthly">Monthly</div>
+            <div class="price-amt"><b data-i18n="pMonthlyAmt">29.99</b><span data-i18n="pMonthlyPer">EGP / month</span></div>
+            <p class="price-note" data-i18n="pMonthlyNote">3 months free, then 29.99 EGP a month.</p>
+            <ul><li data-i18n="pf1">Reminders by km and time</li><li data-i18n="pf2">Full service history</li><li data-i18n="pf3">Receipt photo auto-fill</li></ul>
+            <a href="#join" class="btn btn-ghost" data-i18n="pCta">Join the waitlist</a>
+          </div>
+          <div class="price hot">
+            <span class="price-tag" data-i18n="pHotTag">First 100 only</span>
+            <div class="price-name" data-i18n="pHot">Launch offer</div>
+            <div class="price-amt"><b data-i18n="pHotAmt">1 year</b><span data-i18n="pHotPer">free</span></div>
+            <p class="price-note" data-i18n="pHotNote">A full year of Pro on us. Then 249.99 EGP a year, cancel anytime.</p>
+            <ul><li data-i18n="pf4">Everything in Pro</li><li data-i18n="pf5">Personal code on launch day</li><li data-i18n="pf6">Only for the first 100 on the list</li></ul>
+            <a href="#join" class="btn btn-primary" data-i18n="submitBtn">Get 1 year free</a>
+          </div>
+          <div class="price">
+            <div class="price-name" data-i18n="pYearly">Yearly</div>
+            <div class="price-amt"><b data-i18n="pYearlyAmt">249.99</b><span data-i18n="pYearlyPer">EGP / year</span></div>
+            <p class="price-note" data-i18n="pYearlyNote">Save 30% vs monthly. 3 months free first.</p>
+            <ul><li data-i18n="pf1">Reminders by km and time</li><li data-i18n="pf2">Full service history</li><li data-i18n="pf3">Receipt photo auto-fill</li></ul>
+            <a href="#join" class="btn btn-ghost" data-i18n="pCta">Join the waitlist</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head center">
+          <div class="eyebrow" data-i18n="faqEyebrow">FAQ</div>
+          <h2 data-i18n="faqTitle">Questions, answered.</h2>
+        </div>
+        <div class="faq">
+          <details><summary data-i18n="q1">When does the app launch?</summary><p data-i18n="a1">iPhone first, very soon. Android right after. People on the waitlist hear about it first.</p></details>
+          <details><summary data-i18n="q2">How do I get the free year?</summary><p data-i18n="a2">Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.</p></details>
+          <details><summary data-i18n="q3">Will it work for my car?</summary><p data-i18n="a3">Yes, any brand and any model. We're checking official dealer schedules brand by brand. Until your brand is checked, the app uses standard maintenance intervals.</p></details>
+          <details><summary data-i18n="q4">Is my data safe?</summary><p data-i18n-html="a4">We don't sell your data or show you ads. You can delete your account and all your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-band">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2 data-i18n="ctaTitle">Your car's history starts with the next service.</h2>
+          <p data-i18n="ctaSub">Join now and lock in your free year before the 100 spots are gone.</p>
+          <a href="#join" class="btn" data-i18n="submitBtn">Get 1 year free</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span class="footer-logo">carvalv</span>
-    <div class="footer-mid">
-      <span class="footer-copy" id="footer-copy">© 2026 · Built for Egyptian roads · carvalv.com</span>
-      <a href="https://www.rudci.com/" class="footer-rudci" target="_blank" rel="noopener" id="footer-rudci">Developed by Rudci</a>
-      <a href="/privacy" class="footer-rudci" style="margin-top:2px">Privacy Policy</a>
+    <div class="wrap foot">
+      <div class="foot-left">
+        <a href="/" class="logo" aria-label="carvalv home"><img src="symbol-dark.png" alt="" aria-hidden="true" /><span>carvalv</span></a>
+        <span class="foot-copy" data-i18n="footerCopy">© 2026 · Built for Egyptian roads · carvalv.com</span>
+      </div>
+      <div class="foot-links">
+        <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="https://www.rudci.com/" target="_blank" rel="noopener" data-i18n="footerRudci">Developed by Rudci</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/carvalv.app?igsh=MTZ4em1lMW5xM2lyZw==" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1DmiPVyddZ/?mibextid=wwXIfr" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@carvalv.app?is_from_webapp=1&sender_device=pc" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+      </div>
     </div>
-    <span style="width:80px"></span>
   </footer>
 
   <script>
@@ -407,27 +578,48 @@
 
     const copy = {
       en: {
-        navTag: 'Coming Soon · Egypt',
+        navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navFaq: 'FAQ', navCta: 'Join waitlist',
         badge: 'Launch day offer — 1 year free for the first 100 users',
         h1: "The past and future of your car <span>maintenance</span> —<br>documented and planned.",
         sub: 'Your maintenance history. Your service reminders. Your car, protected. All in one app.',
-        earlyBirdTag: 'Early access',
-        earlyBirdText: "Join the waitlist — get 1 year free when the app launches",
-        labelEmail: 'Email', labelPhone: 'Phone number (WhatsApp for alerts)', labelBrand: 'Car brand',
-        brandPlaceholder: 'Select your car brand',
+        formTitle: 'Join the waitlist', spots: 'Only 100 spots',
+        labelEmail: 'Email', labelPhone: 'WhatsApp number', labelBrand: 'Car brand',
+        brandPlaceholder: 'Select your brand', brandOther: 'Other (type below)',
+        grpPopular: 'Most popular in Egypt', grpEuropean: 'European', grpAsian: 'Asian', grpAmerican: 'American', grpIranian: 'Iranian',
         otherBrandPlaceholder: 'Type your car brand',
         submitBtn: 'Get 1 year free',
-        hint: "Your car's entire maintenance history. Your upcoming services. Your resale value protected. First 100 users: 1 year free on launch day. Everyone else: 3-month free trial.",
-        stat1: 'Licensed vehicles in Egypt', stat2: 'Per month · First 100: 1 year free', stat3: 'of breakdowns are preventable with regular maintenance',
-        feat1Title: 'Know when', feat1Body: 'See what your car needs next · Get alerts by mileage & time — know before your engine suffers.',
-        feat2Title: 'Know what', feat2Body: 'Keep your full maintenance record · Every oil change you did. Every part you replaced. Proof in your pocket.',
-        feat3Title: 'Stay ahead', feat3Body: 'Your car, protected both ways · Your maintenance history proven. Your future services planned. Your resale value maximized.',
-        previewLabel: 'App preview',
-        card1State: 'Overdue', card1Name: 'Your timing belt', card1Km: "Overdue by 1,200 km · Don't wait — protect your engine",
-        card2State: 'Due soon', card2Name: 'Your fuel filter', card2Km: "Due in 400 km · Schedule it before it's too late",
-        card3State: 'Good', card3Name: 'Your spark plugs', card3Km: "Good for 2,400 km more · You're covered",
-        footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com',
-        footerRudci: 'Developed by Rudci',
+        hint: '<b>First 100 users: 1 year free</b> on launch day. Everyone else: 3-month free trial.',
+        trust1: 'Arabic + English', trust2: 'Every brand in Egypt', trust3: 'We never sell your data',
+        phCar: 'Hyundai Elantra · 2021', phTitle: "Your car's status", phKm: '48,200 km', phLog: 'Log km', phAlert: '2 overdue · 1 due soon',
+        ph1: 'Engine oil change', ph1s: 'Overdue by 1,200 km', ph2: 'Spark plugs', ph2s: 'Overdue by 3,500 km',
+        ph3: 'Brake fluid', ph3s: 'Due in 800 km · ~14 days', ph4: 'Air filter', ph4s: 'Due in 4,500 km', ph5: 'Tire rotation', ph5s: 'Due in 9,800 km',
+        tagOver: 'Overdue', tagSoon: 'Due soon', tagGood: 'Good',
+        notifNow: 'now', notifText: 'Oil change is 1,200 km overdue. Book it before your engine pays for it.',
+        chipT: 'Service logged', chipS: 'Receipt saved · 650 EGP',
+        stat1: 'Licensed vehicles in Egypt', stat2: 'of breakdowns are preventable with regular maintenance', stat3: 'spots for 1 year free',
+        howEyebrow: 'How it works', howTitle: 'Three steps. Your car, under control.',
+        s1t: 'Add your car', s1b: 'Brand, model, year and mileage. We load its maintenance schedule for you.',
+        s2t: 'Get reminded', s2b: 'Alerts by kilometres and by time, so you know before something breaks.',
+        s3t: 'Keep the proof', s3b: "Log every service with its cost and receipt photo. Your car's full history, ready when you sell.",
+        featEyebrow: 'Features', featTitle: 'Know when. Know what. Stay ahead.',
+        f1t: 'Know when', f1b: 'See what your car needs next and exactly when, by mileage and by time. Know before your engine suffers.',
+        f2t: 'Know what', f2b: 'Every oil change you did. Every part you replaced. Your full maintenance record, in your pocket.',
+        f3t: 'Snap the receipt', f3b: 'Take a photo of your service receipt and the app fills in the details for you.',
+        f4t: 'Stay ahead', f4b: 'Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.',
+        priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'Every plan starts with a 3-month free trial. Cancel anytime.',
+        pMonthly: 'Monthly', pMonthlyAmt: '29.99', pMonthlyPer: 'EGP / month', pMonthlyNote: '3 months free, then 29.99 EGP a month.',
+        pYearly: 'Yearly', pYearlyAmt: '249.99', pYearlyPer: 'EGP / year', pYearlyNote: 'Save 30% vs monthly. 3 months free first.',
+        pHotTag: 'First 100 only', pHot: 'Launch offer', pHotAmt: '1 year', pHotPer: 'free', pHotNote: 'A full year of Pro on us. Then 249.99 EGP a year, cancel anytime.',
+        pf1: 'Reminders by km and time', pf2: 'Full service history', pf3: 'Receipt photo auto-fill',
+        pf4: 'Everything in Pro', pf5: 'Personal code on launch day', pf6: 'Only for the first 100 on the list',
+        pCta: 'Join the waitlist',
+        faqEyebrow: 'FAQ', faqTitle: 'Questions, answered.',
+        q1: 'When does the app launch?', a1: 'iPhone first, very soon. Android right after. People on the waitlist hear about it first.',
+        q2: 'How do I get the free year?', a2: 'Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.',
+        q3: 'Will it work for my car?', a3: "Yes, any brand and any model. We're checking official dealer schedules brand by brand. Until your brand is checked, the app uses standard maintenance intervals.",
+        q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. You can delete your account and all your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
+        ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Join now and lock in your free year before the 100 spots are gone.',
+        footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
         successMsg: "You're on the list ✓ — your free year is reserved.<br>We'll send you a confirmation the moment the app goes live.",
         errorDupe: "You're already on the list.",
         errorGeneric: 'Something went wrong. Try again.',
@@ -438,27 +630,48 @@
         joining: 'Joining...', done: 'Done ✓',
       },
       ar: {
-        navTag: 'قريبًا · مصر',
+        navHow: 'إزاي بيشتغل', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'سجّل دلوقتي',
         badge: 'عرض يوم الإطلاق — سنة كاملة مجانًا لأول ١٠٠ مستخدم',
         h1: 'ماضي ومستقبل <span>صيانة</span> سيارتك —<br>معروف ومخطط.',
         sub: 'سجل صيانتك. تنبيهات صيانتك. سيارتك محمية. كل حاجة في تطبيق واحد.',
-        earlyBirdTag: 'وصول مبكر',
-        earlyBirdText: 'انضم للـ waitlist — احصل على سنة كاملة مجانًا يوم الإطلاق',
-        labelEmail: 'الإيميل', labelPhone: 'رقم الموبايل (WhatsApp للإشعارات)', labelBrand: 'ماركة العربية',
-        brandPlaceholder: 'اختار ماركة عربيتك',
+        formTitle: 'انضم للـ waitlist', spots: '١٠٠ مكان بس',
+        labelEmail: 'الإيميل', labelPhone: 'رقم الواتساب', labelBrand: 'ماركة العربية',
+        brandPlaceholder: 'اختار ماركة عربيتك', brandOther: 'ماركة تانية (اكتبها تحت)',
+        grpPopular: 'الأكثر انتشارًا في مصر', grpEuropean: 'أوروبي', grpAsian: 'آسيوي', grpAmerican: 'أمريكي', grpIranian: 'إيراني',
         otherBrandPlaceholder: 'اكتب ماركة عربيتك',
         submitBtn: 'احصل على سنة كاملة مجانًا',
-        hint: 'كل صيانة سيارتك. كل خدمة قادمة. قيمة سيارتك محفوظة. أول ١٠٠ مستخدم: سنة كاملة مجانًا يوم الإطلاق. الباقي: ٣ شهور تجربة مجانية.',
-        stat1: 'عربية مرخصة في مصر', stat2: 'شهريًا · أول ١٠٠: سنة كاملة مجانًا', stat3: 'من الأعطال ممكن تتمنع بصيانة منتظمة',
-        feat1Title: 'عارف امتى', feat1Body: 'اعرف إيه المطلوب لسيارتك · تنبيهات شخصية لسيارتك بالظبط — اعرف قبل ما المحرك يعاني.',
-        feat2Title: 'عارف إيه', feat2Body: 'حفظ سجل صيانتك كامل · كل زيت عملته. كل جزء استبدلته. الإثبات في إيدك.',
-        feat3Title: 'دايمًا قدام', feat3Body: 'سيارتك محمية من الجهتين · صيانة سيارتك معروفة. خدماتها القادمة مخطط لها. سعرها محفوظ.',
-        previewLabel: 'معاينة التطبيق',
-        card1State: 'متأخر', card1Name: 'حزام التوقيت بتاعك', card1Km: 'متأخر من ١٢٠٠ كم · ما تنتظرش — احمي المحرك',
-        card2State: 'قريبًا', card2Name: 'فلتر الوقود بتاعك', card2Km: 'قريب في ٤٠٠ كم · احجز دلوقتي قبل متأخر',
-        card3State: 'تمام', card3Name: 'شمعات الإشعال بتاعتك', card3Km: 'باقي ٢٤٠٠ كم · إنت آمن',
-        footerCopy: '© ٢٠٢٦ · مصنوع للطرق المصرية · carvalv.com',
-        footerRudci: 'طُوِّر بواسطة Rudci',
+        hint: '<b>أول ١٠٠ مستخدم: سنة كاملة مجانًا</b> يوم الإطلاق. الباقي: ٣ شهور تجربة مجانية.',
+        trust1: 'عربي + إنجليزي', trust2: 'كل الماركات في مصر', trust3: 'مش بنبيع بياناتك',
+        phCar: 'هيونداي إلنترا · ٢٠٢١', phTitle: 'حالة عربيتك', phKm: '٤٨٬٢٠٠ كم', phLog: 'سجّل الكيلو', phAlert: '٢ متأخر · ١ قريب',
+        ph1: 'تغيير زيت المحرك', ph1s: 'متأخر ١٬٢٠٠ كم', ph2: 'شمعات الإشعال', ph2s: 'متأخر ٣٬٥٠٠ كم',
+        ph3: 'زيت الفرامل', ph3s: 'باقي ٨٠٠ كم · حوالي ١٤ يوم', ph4: 'فلتر الهواء', ph4s: 'باقي ٤٬٥٠٠ كم', ph5: 'تدوير الكاوتش', ph5s: 'باقي ٩٬٨٠٠ كم',
+        tagOver: 'متأخر', tagSoon: 'قريب', tagGood: 'تمام',
+        notifNow: 'دلوقتي', notifText: 'تغيير الزيت متأخر ١٬٢٠٠ كم. احجزه قبل ما المحرك يدفع التمن.',
+        chipT: 'الصيانة اتسجلت', chipS: 'الفاتورة اتحفظت · ٦٥٠ جنيه',
+        stat1: 'عربية مرخصة في مصر', stat2: 'من الأعطال ممكن تتمنع بصيانة منتظمة', stat3: 'مكان بس لسنة مجانًا',
+        howEyebrow: 'إزاي بيشتغل', howTitle: 'تلات خطوات. وعربيتك تحت السيطرة.',
+        s1t: 'ضيف عربيتك', s1b: 'الماركة، الموديل، السنة والكيلومترات. وإحنا نجهزلك جدول الصيانة بتاعها.',
+        s2t: 'هنفكرك', s2b: 'تنبيهات بالكيلومتر وبالوقت، فتعرف قبل ما حاجة تبوظ.',
+        s3t: 'خلي الإثبات معاك', s3b: 'سجّل كل صيانة بتكلفتها وصورة الفاتورة. تاريخ عربيتك كامل وجاهز لما تيجي تبيعها.',
+        featEyebrow: 'المميزات', featTitle: 'اعرف امتى. اعرف إيه. خليك قدام.',
+        f1t: 'اعرف امتى', f1b: 'اعرف عربيتك محتاجة إيه الجاي وامتى بالظبط، بالكيلومتر وبالوقت. قبل ما المحرك يعاني.',
+        f2t: 'اعرف إيه', f2b: 'كل زيت غيرته. كل قطعة بدلتها. سجل صيانة عربيتك كامل في جيبك.',
+        f3t: 'صوّر الفاتورة', f3b: 'صوّر فاتورة الصيانة، والتطبيق يملا التفاصيل لوحده.',
+        f4t: 'خليك قدام', f4b: 'تاريخ عربيتك متوثق، صيانتها الجاية متخطط لها، وسعرها محفوظ. معمول لمصر، بالعربي والإنجليزي.',
+        priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'كل الباقات بتبدأ بـ ٣ شهور تجربة مجانية. تلغي في أي وقت.',
+        pMonthly: 'شهري', pMonthlyAmt: '٢٩٫٩٩', pMonthlyPer: 'جنيه / شهر', pMonthlyNote: '٣ شهور مجانًا، وبعدها ٢٩٫٩٩ جنيه في الشهر.',
+        pYearly: 'سنوي', pYearlyAmt: '٢٤٩٫٩٩', pYearlyPer: 'جنيه / سنة', pYearlyNote: 'وفّر ٣٠٪ عن الشهري. و٣ شهور مجانًا في الأول.',
+        pHotTag: 'لأول ١٠٠ بس', pHot: 'عرض الإطلاق', pHotAmt: 'سنة كاملة', pHotPer: 'مجانًا', pHotNote: 'سنة Pro كاملة علينا. وبعدها ٢٤٩٫٩٩ جنيه في السنة، تلغي في أي وقت.',
+        pf1: 'تنبيهات بالكيلومتر وبالوقت', pf2: 'سجل صيانة كامل', pf3: 'الفاتورة تتملي لوحدها من الصورة',
+        pf4: 'كل مميزات Pro', pf5: 'كود شخصي يوم الإطلاق', pf6: 'لأول ١٠٠ في القائمة بس',
+        pCta: 'انضم للـ waitlist',
+        faqEyebrow: 'أسئلة', faqTitle: 'أسئلتك، وإجاباتها.',
+        q1: 'التطبيق هينزل امتى؟', a1: 'على الآيفون الأول، قريب جدًا. والأندرويد بعده على طول. اللي في الـ waitlist هيعرفوا الأول.',
+        q2: 'إزاي آخد السنة المجانية؟', a2: 'سجّل في الـ waitlist. يوم الإطلاق، أول ١٠٠ واحد هيوصلهم كود شخصي لسنة Pro كاملة مجانًا.',
+        q3: 'هيشتغل مع عربيتي؟', a3: 'أيوه، أي ماركة وأي موديل. بنراجع جداول الصيانة الرسمية من التوكيلات ماركة ماركة، ولحد ما ماركتك تتراجع التطبيق بيستخدم مواعيد الصيانة القياسية.',
+        q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. تقدر تمسح حسابك وكل سجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
+        ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'سجّل دلوقتي واحجز سنتك المجانية قبل ما الـ ١٠٠ مكان يخلصوا.',
+        footerCopy: '© ٢٠٢٦ · مصنوع للطرق المصرية · carvalv.com', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'طُوِّر بواسطة Rudci',
         successMsg: 'انضممت للقائمة ✓ — سنة كاملة مجانًا محجوزة عليك.<br>هنبعتلك تأكيد على طول ما التطبيق يطلع.',
         errorDupe: 'إنت بالفعل في القائمة.',
         errorGeneric: 'في مشكلة. حاول تاني.',
@@ -478,43 +691,12 @@
 
     function applyLang(lang) {
       const t = copy[lang];
-      const isAr = lang === 'ar';
       document.documentElement.lang = lang;
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      document.getElementById('nav-tag').textContent = t.navTag;
-      document.getElementById('badge-text').textContent = t.badge;
-      document.getElementById('hero-h1').innerHTML = t.h1;
-      document.getElementById('hero-sub').textContent = t.sub;
-      document.getElementById('early-bird-tag').textContent = t.earlyBirdTag;
-      document.getElementById('early-bird-text').textContent = t.earlyBirdText;
-      document.getElementById('label-email').textContent = t.labelEmail;
-      document.getElementById('label-phone').textContent = t.labelPhone;
-      document.getElementById('label-brand').textContent = t.labelBrand;
-      document.getElementById('brand-placeholder').textContent = t.brandPlaceholder;
-      document.getElementById('other-brand').placeholder = t.otherBrandPlaceholder;
-      document.getElementById('submit-btn').textContent = t.submitBtn;
-      document.getElementById('form-hint').textContent = t.hint;
-      document.getElementById('stat-1').textContent = t.stat1;
-      document.getElementById('stat-2').textContent = t.stat2;
-      document.getElementById('stat-3').textContent = t.stat3;
-      document.getElementById('feat-1-title').textContent = t.feat1Title;
-      document.getElementById('feat-1-body').textContent = t.feat1Body;
-      document.getElementById('feat-2-title').textContent = t.feat2Title;
-      document.getElementById('feat-2-body').textContent = t.feat2Body;
-      document.getElementById('feat-3-title').textContent = t.feat3Title;
-      document.getElementById('feat-3-body').textContent = t.feat3Body;
-      document.getElementById('preview-label').textContent = t.previewLabel;
-      document.getElementById('card-1-state').textContent = t.card1State;
-      document.getElementById('card-1-name').textContent = t.card1Name;
-      document.getElementById('card-1-km').textContent = t.card1Km;
-      document.getElementById('card-2-state').textContent = t.card2State;
-      document.getElementById('card-2-name').textContent = t.card2Name;
-      document.getElementById('card-2-km').textContent = t.card2Km;
-      document.getElementById('card-3-state').textContent = t.card3State;
-      document.getElementById('card-3-name').textContent = t.card3Name;
-      document.getElementById('card-3-km').textContent = t.card3Km;
-      document.getElementById('footer-copy').textContent = t.footerCopy;
-      document.getElementById('footer-rudci').textContent = t.footerRudci;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] != null) el.textContent = t[k]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] != null) el.innerHTML = t[k]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (t[k] != null) el.placeholder = t[k]; });
+      document.querySelectorAll('[data-i18n-label]').forEach(el => { const k = el.dataset.i18nLabel; if (t[k] != null) el.label = t[k]; });
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
       currentLang = lang;
