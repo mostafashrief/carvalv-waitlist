@@ -725,6 +725,56 @@
       applyLang(currentLang);
     }
 
+    // ── Referral + UTM attribution ──────────────────────────────
+    // ?ref=mechanic-ahmed&utm_source=tiktok&utm_medium=reel&utm_campaign=launch
+    // Cleaned to match the DB check constraints so a bad link never breaks a sign-up.
+    // First touch wins; kept 30 days so /privacy → back or a later return still counts.
+    const ATTR_KEY = 'carvalv_attr';
+    const ATTR_TTL = 30 * 24 * 60 * 60 * 1000;
+    const cleanRef = v => {
+      const s = (v || '').toLowerCase().trim().replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+      return s || null;
+    };
+    const cleanText = (v, max) => { const s = (v || '').trim().slice(0, max); return s || null; };
+
+    function readAttribution() {
+      const q = new URLSearchParams(location.search);
+      const fromUrl = {
+        ref: cleanRef(q.get('ref')),
+        utm_source: cleanText(q.get('utm_source'), 40),
+        utm_medium: cleanText(q.get('utm_medium'), 40),
+        utm_campaign: cleanText(q.get('utm_campaign'), 60),
+      };
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(ATTR_KEY) || 'null');
+        if (saved && Date.now() - saved.at > ATTR_TTL) { saved = null; localStorage.removeItem(ATTR_KEY); }
+      } catch { saved = null; }
+      const hasUrl = Object.values(fromUrl).some(Boolean);
+      if (!saved && hasUrl) {
+        saved = { ...fromUrl, at: Date.now() };
+        try { localStorage.setItem(ATTR_KEY, JSON.stringify(saved)); } catch {}
+      }
+      return saved;
+    }
+
+    const attribution = readAttribution();
+
+    async function trackVisit(ref) {
+      const key = 'carvalv_visit_' + ref;
+      if (localStorage.getItem(key)) return; // one visit per browser per ref
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist_visits`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ ref, language: currentLang }),
+        });
+        if (res.status === 201) localStorage.setItem(key, '1');
+      } catch {}
+    }
+
+    if (attribution && attribution.ref) trackVisit(attribution.ref);
+
     document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const lang = currentLang || 'en';
@@ -755,12 +805,20 @@
       submitBtn.textContent = t.joining;
       msg.textContent = ''; msg.className = 'form-msg';
 
+      const base = { email, phone: '+20' + phone, car_brand: brand, language: lang };
+      const attr = {};
+      if (attribution) ['ref', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { if (attribution[k]) attr[k] = attribution[k]; });
+      const insert = body => fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Prefer': 'return=minimal' },
+        body: JSON.stringify(body),
+      });
+
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Prefer': 'return=minimal' },
-          body: JSON.stringify({ email, phone: '+20' + phone, car_brand: brand, language: lang }),
-        });
+        let res = await insert({ ...base, ...attr });
+        // Never lose a sign-up over attribution: if the columns are missing or a value
+        // is rejected (400), retry without it.
+        if (res.status === 400 && Object.keys(attr).length) res = await insert(base);
         if (res.status === 201) {
           msg.innerHTML = t.successMsg; msg.className = 'form-msg success';
           document.getElementById('email').value = '';
