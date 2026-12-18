@@ -196,7 +196,7 @@
     .feat-icon svg { width: 22px; height: 22px; }
 
     /* PRICING */
-    .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .prices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; max-width: 760px; margin-inline: auto; }
     .price { background: var(--card); border: 1px solid var(--gray); border-radius: 18px; padding: 28px 26px; display: flex; flex-direction: column; }
     .price.hot { background: linear-gradient(180deg, rgba(255,122,26,0.14), rgba(255,122,26,0.03) 55%), var(--card); border-color: var(--orange); position: relative; }
     .price-tag { align-self: flex-start; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--orange); color: var(--black); padding: 4px 9px; border-radius: 6px; font-weight: 700; margin-bottom: 16px; }
@@ -391,7 +391,7 @@
             </form>
             <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
           </div>
-          <p class="form-hint" data-i18n-html="hint"><b>First 100 users: 1 year free</b> on launch day. Everyone else: 3-month free trial.</p>
+          <p class="form-hint" data-i18n-html="hint"><b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.</p>
           <div class="trust">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Arabic + English</span></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Every brand in Egypt</span></span>
@@ -491,30 +491,23 @@
         <div class="sec-head center">
           <div class="eyebrow" data-i18n="priceEyebrow">Pricing</div>
           <h2 data-i18n="priceTitle">Simple pricing. No surprises.</h2>
-          <p class="sec-sub" data-i18n="priceSub">Every plan starts with a 3-month free trial. Cancel anytime.</p>
+          <p class="sec-sub" data-i18n="priceSub">One plan: 249.99 EGP a year. 6 months free at launch. Cancel anytime.</p>
         </div>
         <div class="prices">
           <div class="price">
-            <div class="price-name" data-i18n="pMonthly">Monthly</div>
-            <div class="price-amt"><b data-i18n="pMonthlyAmt">29.99</b><span data-i18n="pMonthlyPer">EGP / month</span></div>
-            <p class="price-note" data-i18n="pMonthlyNote">3 months free, then 29.99 EGP a month.</p>
+            <div class="price-name" data-i18n="pYearly">Pro yearly</div>
+            <div class="price-amt"><b data-i18n="pYearlyAmt">249.99</b><span data-i18n="pYearlyPer">EGP / year</span></div>
+            <p class="price-note" data-i18n="pYearlyNote">6 months free at launch. Then 249.99 EGP a year.</p>
             <ul><li data-i18n="pf1">Reminders by km and time</li><li data-i18n="pf2">Full service history</li><li data-i18n="pf3">Receipt photo auto-fill</li></ul>
             <a href="#join" class="btn btn-ghost" data-i18n="pCta">Join the waitlist</a>
           </div>
           <div class="price hot">
             <span class="price-tag" data-i18n="pHotTag">First 100 only</span>
-            <div class="price-name" data-i18n="pHot">Launch offer</div>
+            <div class="price-name" data-i18n="pHot">Waitlist offer</div>
             <div class="price-amt"><b data-i18n="pHotAmt">1 year</b><span data-i18n="pHotPer">free</span></div>
             <p class="price-note" data-i18n="pHotNote">A full year of Pro on us. Then 249.99 EGP a year, cancel anytime.</p>
             <ul><li data-i18n="pf4">Everything in Pro</li><li data-i18n="pf5">Personal code on launch day</li><li data-i18n="pf6">Only for the first 100 on the list</li></ul>
             <a href="#join" class="btn btn-primary" data-i18n="submitBtn">Get 1 year free</a>
-          </div>
-          <div class="price">
-            <div class="price-name" data-i18n="pYearly">Yearly</div>
-            <div class="price-amt"><b data-i18n="pYearlyAmt">249.99</b><span data-i18n="pYearlyPer">EGP / year</span></div>
-            <p class="price-note" data-i18n="pYearlyNote">Save 30% vs monthly. 3 months free first.</p>
-            <ul><li data-i18n="pf1">Reminders by km and time</li><li data-i18n="pf2">Full service history</li><li data-i18n="pf3">Receipt photo auto-fill</li></ul>
-            <a href="#join" class="btn btn-ghost" data-i18n="pCta">Join the waitlist</a>
           </div>
         </div>
       </div>
@@ -588,7 +581,7 @@
         grpPopular: 'Most popular in Egypt', grpEuropean: 'European', grpAsian: 'Asian', grpAmerican: 'American', grpIranian: 'Iranian',
         otherBrandPlaceholder: 'Type your car brand',
         submitBtn: 'Get 1 year free',
-        hint: '<b>First 100 users: 1 year free</b> on launch day. Everyone else: 3-month free trial.',
+        hint: '<b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.',
         trust1: 'Arabic + English', trust2: 'Every brand in Egypt', trust3: 'We never sell your data',
         phCar: 'Hyundai Elantra · 2021', phTitle: "Your car's status", phKm: '48,200 km', phLog: 'Log km', phAlert: '2 overdue · 1 due soon',
         ph1: 'Engine oil change', ph1s: 'Overdue by 1,200 km', ph2: 'Spark plugs', ph2s: 'Overdue by 3,500 km',
@@ -606,10 +599,9 @@
         f2t: 'Know what', f2b: 'Every oil change you did. Every part you replaced. Your full maintenance record, in your pocket.',
         f3t: 'Snap the receipt', f3b: 'Take a photo of your service receipt and the app fills in the details for you.',
         f4t: 'Stay ahead', f4b: 'Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.',
-        priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'Every plan starts with a 3-month free trial. Cancel anytime.',
-        pMonthly: 'Monthly', pMonthlyAmt: '29.99', pMonthlyPer: 'EGP / month', pMonthlyNote: '3 months free, then 29.99 EGP a month.',
-        pYearly: 'Yearly', pYearlyAmt: '249.99', pYearlyPer: 'EGP / year', pYearlyNote: 'Save 30% vs monthly. 3 months free first.',
-        pHotTag: 'First 100 only', pHot: 'Launch offer', pHotAmt: '1 year', pHotPer: 'free', pHotNote: 'A full year of Pro on us. Then 249.99 EGP a year, cancel anytime.',
+        priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'One plan: 249.99 EGP a year. 6 months free at launch. Cancel anytime.',
+        pYearly: 'Pro yearly', pYearlyAmt: '249.99', pYearlyPer: 'EGP / year', pYearlyNote: '6 months free at launch. Then 249.99 EGP a year.',
+        pHotTag: 'First 100 only', pHot: 'Waitlist offer', pHotAmt: '1 year', pHotPer: 'free', pHotNote: 'A full year of Pro on us. Then 249.99 EGP a year, cancel anytime.',
         pf1: 'Reminders by km and time', pf2: 'Full service history', pf3: 'Receipt photo auto-fill',
         pf4: 'Everything in Pro', pf5: 'Personal code on launch day', pf6: 'Only for the first 100 on the list',
         pCta: 'Join the waitlist',
@@ -640,7 +632,7 @@
         grpPopular: 'الأكثر انتشارًا في مصر', grpEuropean: 'أوروبي', grpAsian: 'آسيوي', grpAmerican: 'أمريكي', grpIranian: 'إيراني',
         otherBrandPlaceholder: 'اكتب ماركة عربيتك',
         submitBtn: 'احصل على سنة كاملة مجانًا',
-        hint: '<b>أول ١٠٠ مستخدم: سنة كاملة مجانًا</b> يوم الإطلاق. الباقي: ٣ شهور تجربة مجانية.',
+        hint: '<b>أول ١٠٠ مستخدم: سنة كاملة مجانًا</b> يوم الإطلاق. الباقي: ٦ شهور مجانًا وقت الإطلاق.',
         trust1: 'عربي + إنجليزي', trust2: 'كل الماركات في مصر', trust3: 'مش بنبيع بياناتك',
         phCar: 'هيونداي إلنترا · ٢٠٢١', phTitle: 'حالة عربيتك', phKm: '٤٨٬٢٠٠ كم', phLog: 'سجّل الكيلو', phAlert: '٢ متأخر · ١ قريب',
         ph1: 'تغيير زيت المحرك', ph1s: 'متأخر ١٬٢٠٠ كم', ph2: 'شمعات الإشعال', ph2s: 'متأخر ٣٬٥٠٠ كم',
@@ -658,10 +650,9 @@
         f2t: 'اعرف إيه', f2b: 'كل زيت غيرته. كل قطعة بدلتها. سجل صيانة عربيتك كامل في جيبك.',
         f3t: 'صوّر الفاتورة', f3b: 'صوّر فاتورة الصيانة، والتطبيق يملا التفاصيل لوحده.',
         f4t: 'خليك قدام', f4b: 'تاريخ عربيتك متوثق، صيانتها الجاية متخطط لها، وسعرها محفوظ. معمول لمصر، بالعربي والإنجليزي.',
-        priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'كل الباقات بتبدأ بـ ٣ شهور تجربة مجانية. تلغي في أي وقت.',
-        pMonthly: 'شهري', pMonthlyAmt: '٢٩٫٩٩', pMonthlyPer: 'جنيه / شهر', pMonthlyNote: '٣ شهور مجانًا، وبعدها ٢٩٫٩٩ جنيه في الشهر.',
-        pYearly: 'سنوي', pYearlyAmt: '٢٤٩٫٩٩', pYearlyPer: 'جنيه / سنة', pYearlyNote: 'وفّر ٣٠٪ عن الشهري. و٣ شهور مجانًا في الأول.',
-        pHotTag: 'لأول ١٠٠ بس', pHot: 'عرض الإطلاق', pHotAmt: 'سنة كاملة', pHotPer: 'مجانًا', pHotNote: 'سنة Pro كاملة علينا. وبعدها ٢٤٩٫٩٩ جنيه في السنة، تلغي في أي وقت.',
+        priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'باقة واحدة: ٢٤٩٫٩٩ جنيه في السنة. ٦ شهور مجانًا وقت الإطلاق. تلغي في أي وقت.',
+        pYearly: 'Pro سنوي', pYearlyAmt: '٢٤٩٫٩٩', pYearlyPer: 'جنيه / سنة', pYearlyNote: '٦ شهور مجانًا وقت الإطلاق. وبعدها ٢٤٩٫٩٩ جنيه في السنة.',
+        pHotTag: 'لأول ١٠٠ بس', pHot: 'عرض الـ waitlist', pHotAmt: 'سنة كاملة', pHotPer: 'مجانًا', pHotNote: 'سنة Pro كاملة علينا. وبعدها ٢٤٩٫٩٩ جنيه في السنة، تلغي في أي وقت.',
         pf1: 'تنبيهات بالكيلومتر وبالوقت', pf2: 'سجل صيانة كامل', pf3: 'الفاتورة تتملي لوحدها من الصورة',
         pf4: 'كل مميزات Pro', pf5: 'كود شخصي يوم الإطلاق', pf6: 'لأول ١٠٠ في القائمة بس',
         pCta: 'انضم للـ waitlist',
