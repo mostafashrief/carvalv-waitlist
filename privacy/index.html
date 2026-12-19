@@ -242,39 +242,53 @@
   <div class="doc-header">
     <a href="/" class="wordmark">carvalv</a>
     <h1 class="doc-title">Privacy Policy</h1>
-    <p class="doc-meta">Effective date: 22 August 2025 &nbsp;·&nbsp; Version 1.0</p>
+    <p class="doc-meta">Effective date: 19 December 2026 &nbsp;·&nbsp; Version 1.1</p>
   </div>
 
   <div class="intro">
-    carvalv is a car maintenance tracker. We collect only what we need to remind you when your car is due for service. We do not sell your data, show you ads, or share your information with third parties except to operate the app.
+    carvalv is a car maintenance tracker. We collect what we need to remind you when your car is due for service, and to understand how the app is used so we can improve it. We do not sell your data or show you ads. We share information only with the services that help us run and improve the app, listed below.
   </div>
 
   <div class="section">
     <div class="section-header"><div class="section-rail"></div><h2>Who we are</h2></div>
-    <p>carvalv is operated as an independent application. For questions about this policy, contact us at the address listed at the bottom of this page. This policy applies to the carvalv iOS and Android apps.</p>
+    <p>carvalv is operated as an independent application. For questions about this policy, contact us at the address listed at the bottom of this page. This policy applies to the carvalv apps and to carvalv.com.</p>
   </div>
 
   <div class="section">
     <div class="section-header"><div class="section-rail"></div><h2>What we collect</h2></div>
     <div class="tag">Account</div>
     <ul>
-      <li><strong>Email address</strong> — used to identify your account and send password reset links.</li>
-      <li><strong>Phone number</strong> (optional) — used for OTP login if you choose this method.</li>
+      <li><strong>Email address</strong> — used to identify your account and send password reset links. If you sign in with Apple or Google, we receive your email (or Apple's private relay address) and may receive your name from them.</li>
+      <li><strong>Name and city</strong> — used to set up your profile.</li>
+      <li><strong>Phone number</strong> — used for WhatsApp service reminders and to help you recover your account.</li>
+      <li><strong>Age, gender, and how you heard about us</strong> (optional) — used to understand who uses carvalv.</li>
+      <li><strong>Notification token</strong> — if you allow notifications, used to send them to your device.</li>
     </ul>
     <div class="tag">Car data</div>
     <ul>
-      <li><strong>Car details</strong> — brand, model, year, transmission, and timing system type.</li>
+      <li><strong>Car details</strong> — brand, model, year, transmission, timing system type, and oil type.</li>
       <li><strong>Mileage readings</strong> — current odometer value and history of readings you log.</li>
       <li><strong>Service history</strong> — dates, mileage, cost, and notes for services you record.</li>
+      <li><strong>Car suggestions</strong> — the car name you send us if yours is not on our list.</li>
     </ul>
     <div class="tag">Uploaded files</div>
     <ul>
-      <li><strong>Receipt images</strong> — photos you upload to log a service. Stored in our cloud storage.</li>
-      <li><strong>Odometer photos</strong> — photos you take so our AI can read the kilometer value. Processed and discarded; not permanently stored.</li>
+      <li><strong>Receipt images</strong> — photos you upload to log a service. Stored in our cloud storage until you delete your account.</li>
+      <li><strong>Odometer photos</strong> — photos you take so our AI can read the kilometer value. Stored in our cloud storage until you delete your account.</li>
+      <li><strong>Maintenance booklet photos</strong> — photos you choose to send us of your car's booklet. Stored in our cloud storage until you delete your account.</li>
     </ul>
-    <div class="tag">Usage</div>
+    <p>Uploaded photos open through a direct web link. Anyone who has that link can open the photo, so please avoid uploading photos that show information you want to keep private.</p>
+    <div class="tag">App usage</div>
     <ul>
-      <li>We do not use analytics SDKs, ad tracking, or fingerprinting. We do not collect crash reports automatically — errors are surfaced to you in the app.</li>
+      <li><strong>Usage events</strong> — we use an analytics service, PostHog, to see which screens are opened and which steps are completed, such as choosing a car, logging a service, or starting a trial. These events can include your car's brand, model and year, a mileage range (not the exact reading), and your oil type.</li>
+      <li><strong>Device information</strong> — device model, system version, app version, language, and IP address, which can show your approximate location (such as your city).</li>
+      <li>Once you sign in, these events are linked to your account ID. We do not send your name, email, phone number, or photos to PostHog.</li>
+      <li>We do not use ad tracking, and we do not track you across other companies' apps or websites.</li>
+    </ul>
+    <div class="tag">Website and waitlist</div>
+    <ul>
+      <li><strong>Waitlist sign-up</strong> — your email, WhatsApp number, car brand, and language, used to contact you about the launch and send your offer code.</li>
+      <li><strong>Where you came from</strong> — if you open a link with a campaign label, we record that label, with your sign-up if you join. Your browser remembers it for 30 days, along with your language choice.</li>
     </ul>
   </div>
 
@@ -283,35 +297,39 @@
     <ul>
       <li>To calculate when each maintenance item is next due, based on your mileage and service history.</li>
       <li>To send push notifications reminding you of upcoming services (only if you grant permission).</li>
-      <li>To extract a mileage reading from an odometer photo using AI (the photo is not stored after processing).</li>
+      <li>To extract a mileage reading from an odometer photo using AI (the photo is stored as described above).</li>
       <li>To parse service receipt images using AI to pre-fill service log fields.</li>
       <li>To manage your subscription and restore purchases.</li>
+      <li>To understand how the app is used, find where people get stuck, and improve it.</li>
     </ul>
     <p>We do not use your data to train AI models, build advertising profiles, or share it with data brokers.</p>
   </div>
 
   <div class="section">
     <div class="section-header"><div class="section-rail"></div><h2>Third-party services</h2></div>
-    <p>We use the following third-party services to operate the app:</p>
+    <p>We use the following third-party services to run and improve the app:</p>
     <ul>
-      <li><strong>Supabase</strong> — database and file storage. Your car data and uploaded files are stored on Supabase infrastructure hosted in EU/US regions.</li>
+      <li><strong>Supabase</strong> — database and file storage. Your account, car data, uploaded files, and waitlist sign-up are stored on Supabase infrastructure hosted in EU/US regions.</li>
       <li><strong>Anthropic Claude</strong> — AI model used to read odometer photos and parse receipts. Images are sent to Anthropic's API for processing. Anthropic's <a href="https://www.anthropic.com/privacy" target="_blank">privacy policy</a> applies to this data.</li>
       <li><strong>RevenueCat</strong> — subscription management. RevenueCat receives your App Store or Play Store purchase information to verify your subscription status. Their <a href="https://www.revenuecat.com/privacy" target="_blank">privacy policy</a> applies.</li>
-      <li><strong>Apple / Google</strong> — push notification delivery. Device tokens are used solely to route notifications to your device.</li>
+      <li><strong>PostHog</strong> — app analytics, hosted in the EU. PostHog receives the usage events and device information described above, linked to your account ID once you sign in. Their <a href="https://posthog.com/privacy" target="_blank">privacy policy</a> applies.</li>
+      <li><strong>Expo, Apple and Google</strong> — push notification delivery. Device tokens are used solely to route notifications to your device.</li>
+      <li><strong>Apple and Google sign-in</strong> — if you choose to sign in with them, they confirm your identity to us.</li>
     </ul>
     <p>No other third parties receive your personal data.</p>
   </div>
 
   <div class="section">
     <div class="section-header"><div class="section-rail"></div><h2>Data retention</h2></div>
-    <p>Your data is retained for as long as your account is active. When you delete your account, all of your data — car records, mileage logs, service history, and uploaded files — is permanently deleted within 30 days. Odometer photos are not retained after the mileage value is extracted.</p>
+    <p>Your data is retained for as long as your account is active. When you delete your account, your profile, car records, mileage logs, service history, and uploaded files are permanently deleted within 30 days. Car suggestions you sent are kept without your account attached. Usage events in PostHog are not removed automatically: email us and we will delete them too. You can also email us to be removed from the waitlist.</p>
   </div>
 
   <div class="section">
     <div class="section-header"><div class="section-rail"></div><h2>Your rights</h2></div>
     <p>You can:</p>
     <ul>
-      <li><strong>Delete your account</strong> — from the Profile tab in the app. This permanently deletes all your data.</li>
+      <li><strong>Delete your account</strong> — from the Profile tab in the app. This permanently deletes your data as described under Data retention.</li>
+      <li><strong>Delete your usage data</strong> — email us and we will delete the analytics events linked to your account.</li>
       <li><strong>Export your data</strong> — contact us and we will provide a copy of your data within 30 days.</li>
       <li><strong>Correct your data</strong> — edit car details and service records directly in the app at any time.</li>
       <li><strong>Withdraw notification consent</strong> — disable push notifications in your device settings at any time.</li>
@@ -341,8 +359,8 @@
   </div>
 
   <div class="doc-footer">
-    <span>carvalv · Privacy Policy · v1.0</span>
-    <span>Effective 22 August 2025</span>
+    <span>carvalv · Privacy Policy · v1.1</span>
+    <span>Effective 19 December 2026</span>
   </div>
 
 </div>
