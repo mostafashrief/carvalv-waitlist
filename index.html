@@ -138,11 +138,18 @@
     .phone-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; background: #000; border-radius: 20px; }
     .ph-car { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
     html[lang="ar"] .ph-car { font-size: 11px; letter-spacing: 0; }
-    .ph-title { font-family: var(--display); font-weight: 700; font-size: 19px; margin: 2px 0 6px; }
-    .ph-km { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .ph-km b { font-family: 'Space Mono', monospace; font-weight: 400; color: var(--orange); font-size: 15px; }
-    .ph-pill { font-size: 10px; font-weight: 700; background: var(--orange); color: var(--black); padding: 2px 8px; border-radius: 20px; }
-    .ph-alert { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--red); background: rgba(255,45,45,0.1); border: 1px solid rgba(255,45,45,0.3); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+    .ph-title { font-family: var(--display); font-weight: 700; font-size: 14px; margin: 14px 0 8px; }
+    .ph-km { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; }
+    .ph-km b { font-family: var(--display); font-weight: 700; font-size: 22px; }
+    .ph-pill { font-size: 10.5px; font-weight: 700; background: var(--orange); color: var(--black); padding: 5px 11px; border-radius: 20px; }
+    .ph-now { background: var(--card); border: 1px solid var(--gray); border-inline-start: 3px solid var(--red); border-radius: 13px; padding: 12px; margin-bottom: 9px; }
+    .ph-now-t { font-size: 11px; font-weight: 600; color: #FF5A5A; }
+    .ph-parts { display: flex; gap: 7px; margin: 9px 0; }
+    .ph-parts span { flex: 1; background: var(--black); border-radius: 9px; padding: 9px 8px; font-size: 11px; font-weight: 600; line-height: 1.3; }
+    .ph-done { background: var(--red); color: var(--black); text-align: center; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 7px; }
+    .ph-spend { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; background: var(--card); border: 1px solid var(--gray); border-radius: 13px; padding: 11px 12px; }
+    .ph-num { font-size: 14px; font-weight: 700; }
+    .ph-left { font-size: 11px; font-weight: 600; color: var(--c); }
     .ph-list { display: flex; flex-direction: column; gap: 7px; }
     .ph-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--gray); border-radius: 11px; padding: 9px 11px; border-inline-start: 3px solid var(--c); }
     .ph-name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
@@ -157,7 +164,7 @@
     .notif img { width: 30px; height: 30px; border-radius: 8px; background: var(--black); padding: 3px; flex-shrink: 0; }
     .notif-app { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
     .notif-text { font-size: 12.5px; line-height: 1.4; font-weight: 500; }
-    .chip { position: absolute; bottom: 70px; inset-inline-end: -40px; background: var(--card-2); border: 1px solid var(--gray); border-radius: 12px; padding: 10px 13px; display: flex; align-items: center; gap: 9px; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.9); animation: float 6s ease-in-out -2s infinite; }
+    .chip { position: absolute; bottom: 14px; inset-inline-end: -40px; background: var(--card-2); border: 1px solid var(--gray); border-radius: 12px; padding: 10px 13px; display: flex; align-items: center; gap: 9px; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.9); animation: float 6s ease-in-out -2s infinite; }
     .chip svg { width: 18px; height: 18px; color: var(--teal); }
     .chip-t { font-size: 12px; font-weight: 600; line-height: 1.3; }
     .chip-s { font-size: 11px; color: var(--muted); line-height: 1.3; }
@@ -284,7 +291,7 @@
       .notif { inset-inline-start: 0; top: 0; width: 240px; }
       .badge { font-size: 9.5px; letter-spacing: 0.05em; padding: 6px 12px; }
       html[lang="ar"] .badge { font-size: 12px; }
-      .chip { inset-inline-end: -4px; bottom: 60px; }
+      .chip { inset-inline-end: -4px; bottom: 14px; }
       .cta-box { padding: 48px 22px; border-radius: 20px; }
       .cta-band { padding-bottom: 72px; }
       .foot { flex-direction: column; text-align: center; }
@@ -403,7 +410,7 @@
           <p class="form-hint" data-i18n-html="hint"><b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.</p>
           <div class="trust">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Arabic + English</span></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Every brand in Egypt</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Over 570 car models</span></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust3">We never sell your data</span></span>
           </div>
         </div>
@@ -414,15 +421,20 @@
             <div class="phone-screen">
               <div class="phone-notch"></div>
               <div class="ph-car" data-i18n="phCar">Hyundai Elantra · 2021</div>
-              <div class="ph-title" data-i18n="phTitle">Your car's status</div>
-              <div class="ph-km"><b data-i18n="phKm">48,200 km</b><span class="ph-pill" data-i18n="phLog">Log km</span></div>
-              <div class="ph-alert"><span style="width:6px;height:6px;border-radius:50%;background:var(--red)"></span><span data-i18n="phAlert">2 overdue · 1 due soon</span></div>
+              <div class="ph-km"><b data-i18n="phKm">48,200 km</b><span class="ph-pill" data-i18n="phLog">Update km</span></div>
+              <div class="ph-now">
+                <div class="ph-now-t" data-i18n="phNow">Do these now · 2 overdue</div>
+                <div class="ph-parts"><span data-i18n="ph1">Engine oil & filter</span><span data-i18n="ph2">Air filter</span></div>
+                <div class="ph-done" data-i18n="phDone">I did this</div>
+              </div>
+              <div class="ph-spend">
+                <div><div class="ph-sub" data-i18n="phSpent">Spent in 2026</div><div class="ph-num" data-i18n="phSpentN">EGP 3,400</div></div>
+                <div><div class="ph-sub" data-i18n="phParts">Parts changed</div><div class="ph-num" data-i18n="phPartsN">4</div></div>
+              </div>
+              <div class="ph-title" data-i18n="phAll">Everything we track</div>
               <div class="ph-list">
-                <div class="ph-item" style="--c:var(--red)"><div><div class="ph-name" data-i18n="ph1">Engine oil change</div><div class="ph-sub" data-i18n="ph1s">Overdue by 1,200 km</div></div><span class="ph-tag" data-i18n="tagOver">Overdue</span></div>
-                <div class="ph-item" style="--c:var(--red)"><div><div class="ph-name" data-i18n="ph2">Spark plugs</div><div class="ph-sub" data-i18n="ph2s">Overdue by 3,500 km</div></div><span class="ph-tag" data-i18n="tagOver">Overdue</span></div>
-                <div class="ph-item" style="--c:var(--orange)"><div><div class="ph-name" data-i18n="ph3">Brake fluid</div><div class="ph-sub" data-i18n="ph3s">Due in 800 km · ~14 days</div></div><span class="ph-tag" data-i18n="tagSoon">Due soon</span></div>
-                <div class="ph-item" style="--c:var(--teal)"><div><div class="ph-name" data-i18n="ph4">Air filter</div><div class="ph-sub" data-i18n="ph4s">Due in 4,500 km</div></div><span class="ph-tag" data-i18n="tagGood">Good</span></div>
-                <div class="ph-item" style="--c:var(--teal)"><div><div class="ph-name" data-i18n="ph5">Tire rotation</div><div class="ph-sub" data-i18n="ph5s">Due in 9,800 km</div></div><span class="ph-tag" data-i18n="tagGood">Good</span></div>
+                <div class="ph-item" style="--c:var(--red)"><div><div class="ph-name" data-i18n="ph1">Engine oil & filter</div><div class="ph-left" data-i18n="ph1s">Overdue by 1,200 km</div><div class="ph-sub" data-i18n="ph1r">Replace · Your oil setting</div></div><span class="ph-tag" data-i18n="tagOver">Overdue</span></div>
+                <div class="ph-item" style="--c:var(--orange)"><div><div class="ph-name" data-i18n="ph3">Brake fluid</div><div class="ph-left" data-i18n="ph3s">800 km left</div><div class="ph-sub" data-i18n="ph3r">Replace · Based on the Hyundai manual</div></div><span class="ph-tag" data-i18n="tagSoon">Due soon</span></div>
               </div>
               <div class="ph-tabs"><span></span><span></span><span></span><span></span></div>
             </div>
@@ -431,12 +443,12 @@
             <img src="symbol-dark.png" alt="" />
             <div>
               <div class="notif-app"><span>carvalv</span><span data-i18n="notifNow">now</span></div>
-              <div class="notif-text" data-i18n="notifText">Oil change is 1,200 km overdue. Book it before your engine pays for it.</div>
+              <div class="notif-text" data-i18n="notifText">2 services overdue: Engine oil & filter, Air filter.</div>
             </div>
           </div>
           <div class="chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            <div><div class="chip-t" data-i18n="chipT">Service logged</div><div class="chip-s" data-i18n="chipS">Receipt saved · 650 EGP</div></div>
+            <div><div class="chip-t" data-i18n="chipT">Service logged</div><div class="chip-s" data-i18n="chipS">Receipt saved · EGP 650</div></div>
           </div>
         </div>
       </div>
@@ -459,9 +471,9 @@
           <h2 data-i18n="howTitle">Three steps. Your car, under control.</h2>
         </div>
         <div class="steps">
-          <div class="step"><div class="step-num">01</div><h3 data-i18n="s1t">Add your car</h3><p data-i18n="s1b">Brand, model, year and mileage. We load its maintenance schedule for you.</p></div>
+          <div class="step"><div class="step-num">01</div><h3 data-i18n="s1t">Add your car</h3><p data-i18n="s1b">Photograph your car licence, or pick your car yourself. Its maintenance schedule comes ready.</p></div>
           <div class="step"><div class="step-num">02</div><h3 data-i18n="s2t">Get reminded</h3><p data-i18n="s2b">Alerts by kilometres and by time, so you know before something breaks.</p></div>
-          <div class="step"><div class="step-num">03</div><h3 data-i18n="s3t">Keep the proof</h3><p data-i18n="s3b">Log every service with its cost and receipt photo. Your car's full history, ready when you sell.</p></div>
+          <div class="step"><div class="step-num">03</div><h3 data-i18n="s3t">Keep the proof</h3><p data-i18n="s3b">Log every service: cost, workshop, parts and receipt photo. Add old ones too. Your full history, ready when you sell.</p></div>
         </div>
       </div>
     </section>
@@ -476,15 +488,15 @@
         <div class="feats">
           <div class="feat">
             <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-            <div><h3 data-i18n="f1t">Know when</h3><p data-i18n="f1b">See what your car needs next and exactly when, by mileage and by time. Know before your engine suffers.</p></div>
+            <div><h3 data-i18n="f1t">Know when</h3><p data-i18n="f1b">Oil, filters, belts, brakes, tires, battery and more. See what is coming and what is late, by km and by time.</p></div>
           </div>
           <div class="feat">
             <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
-            <div><h3 data-i18n="f2t">Know what</h3><p data-i18n="f2b">Every oil change you did. Every part you replaced. Your full maintenance record, in your pocket.</p></div>
+            <div><h3 data-i18n="f2t">Know what</h3><p data-i18n="f2b">What was done, what was fitted, where, and how much you paid. Start with the old services you remember.</p></div>
           </div>
           <div class="feat">
             <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-            <div><h3 data-i18n="f3t">Snap the receipt</h3><p data-i18n="f3b">Take a photo of your service receipt and the app fills in the details for you.</p></div>
+            <div><h3 data-i18n="f3t">Snap it. Skip the typing.</h3><p data-i18n="f3b">Photograph the receipt, the odometer or your car licence. The app fills in the details, and you check them.</p></div>
           </div>
           <div class="feat">
             <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -500,7 +512,7 @@
         <div class="sec-head center">
           <div class="eyebrow" data-i18n="priceEyebrow">Pricing</div>
           <h2 data-i18n="priceTitle">Simple pricing. No surprises.</h2>
-          <p class="sec-sub" data-i18n="priceSub">One plan: 249.99 EGP a year. 6 months free at launch. Cancel anytime.</p>
+          <p class="sec-sub" data-i18n="priceSub">One plan. Everything included. Cancel anytime.</p>
         </div>
         <div class="plan">
           <div class="plan-top">
@@ -516,10 +528,10 @@
           </div>
           <ul>
             <li><div><b data-i18n="pb1t">Never miss a service</b><span data-i18n="pb1b">Know what is next and when, before it gets expensive.</span></div></li>
-            <li><div><b data-i18n="pb2t">See what your car really costs</b><span data-i18n="pb2b">Your total maintenance spend, this year and last year.</span></div></li>
+            <li><div><b data-i18n="pb2t">See what your car really costs</b><span data-i18n="pb2b">What you spent and which parts you changed, this year, last year and in total.</span></div></li>
             <li><div><b data-i18n="pb3t">Know the price before you go</b><span data-i18n="pb3b">See what you paid last time, before you pay again.</span></div></li>
             <li><div><b data-i18n="pb4t">Never lose a receipt</b><span data-i18n="pb4b">Take a photo. The details fill in and the receipt stays saved.</span></div></li>
-            <li><div><b data-i18n="pb5t">A schedule for your car</b><span data-i18n="pb5b">Based on your model, with the source of each interval shown.</span></div></li>
+            <li><div><b data-i18n="pb5t">A schedule for your car</b><span data-i18n="pb5b">Each item says if it is official, from the manual, or an estimate.</span></div></li>
             <li><div><b data-i18n="pb6t">All your cars in one place</b><span data-i18n="pb6b">Yours and your family's, each with its own record.</span></div></li>
           </ul>
           <a href="#join" class="btn btn-primary" data-i18n="pCta">Get it free</a>
@@ -536,10 +548,10 @@
           <h2 data-i18n="faqTitle">Questions, answered.</h2>
         </div>
         <div class="faq">
-          <details><summary data-i18n="q1">When does the app launch?</summary><p data-i18n="a1">iPhone first, very soon. Android right after. People on the waitlist hear about it first.</p></details>
+          <details><summary data-i18n="q1">When does the app launch?</summary><p data-i18n="a1">iPhone first, very soon. Android comes later. People on the waitlist hear about it first.</p></details>
           <details><summary data-i18n="q2">How do I get the free year?</summary><p data-i18n="a2">Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.</p></details>
-          <details><summary data-i18n="q3">Will it work for my car?</summary><p data-i18n="a3">Yes, any brand and any model. We're checking official dealer schedules brand by brand. Until your brand is checked, the app uses standard maintenance intervals.</p></details>
-          <details><summary data-i18n="q4">Is my data safe?</summary><p data-i18n-html="a4">We don't sell your data or show you ads. You can delete your account and all your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
+          <details><summary data-i18n="q3">Will it work for my car?</summary><p data-i18n="a3">The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.</p></details>
+          <details><summary data-i18n="q4">Is my data safe?</summary><p data-i18n-html="a4">We don't sell your data or show you ads. Your receipt photos are private, and we don't store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
         </div>
       </div>
     </section>
@@ -597,38 +609,39 @@
         otherBrandPlaceholder: 'Type your car brand',
         submitBtn: 'Get 1 year free',
         hint: '<b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.',
-        trust1: 'Arabic + English', trust2: 'Every brand in Egypt', trust3: 'We never sell your data',
-        phCar: 'Hyundai Elantra · 2021', phTitle: "Your car's status", phKm: '48,200 km', phLog: 'Log km', phAlert: '2 overdue · 1 due soon',
-        ph1: 'Engine oil change', ph1s: 'Overdue by 1,200 km', ph2: 'Spark plugs', ph2s: 'Overdue by 3,500 km',
-        ph3: 'Brake fluid', ph3s: 'Due in 800 km · ~14 days', ph4: 'Air filter', ph4s: 'Due in 4,500 km', ph5: 'Tire rotation', ph5s: 'Due in 9,800 km',
-        tagOver: 'Overdue', tagSoon: 'Due soon', tagGood: 'Good',
-        notifNow: 'now', notifText: 'Oil change is 1,200 km overdue. Book it before your engine pays for it.',
-        chipT: 'Service logged', chipS: 'Receipt saved · 650 EGP',
+        trust1: 'Arabic + English', trust2: 'Over 570 car models', trust3: 'We never sell your data',
+        phCar: 'Hyundai Elantra · 2021', phKm: '48,200 km', phLog: 'Update km', phNow: 'Do these now · 2 overdue', ph1: 'Engine oil & filter',
+        ph2: 'Air filter', phDone: 'I did this', phSpent: 'Spent in 2026', phSpentN: 'EGP 3,400',
+        phParts: 'Parts changed', phPartsN: '4', phAll: 'Everything we track', ph1s: 'Overdue by 1,200 km',
+        ph1r: 'Replace · Your oil setting', ph3: 'Brake fluid', ph3s: '800 km left', ph3r: 'Replace · Based on the Hyundai manual',
+        tagOver: 'Overdue', tagSoon: 'Due soon',
+        notifNow: 'now', notifText: '2 services overdue: Engine oil & filter, Air filter.',
+        chipT: 'Service logged', chipS: 'Receipt saved · EGP 650',
         stat1: 'Licensed vehicles in Egypt', stat2: 'of breakdowns are preventable with regular maintenance', stat3: 'spots for 1 year free',
         howEyebrow: 'How it works', howTitle: 'Three steps. Your car, under control.',
-        s1t: 'Add your car', s1b: 'Brand, model, year and mileage. We load its maintenance schedule for you.',
+        s1t: 'Add your car', s1b: 'Photograph your car licence, or pick your car yourself. Its maintenance schedule comes ready.',
         s2t: 'Get reminded', s2b: 'Alerts by kilometres and by time, so you know before something breaks.',
-        s3t: 'Keep the proof', s3b: "Log every service with its cost and receipt photo. Your car's full history, ready when you sell.",
+        s3t: 'Keep the proof', s3b: 'Log every service: cost, workshop, parts and receipt photo. Add old ones too. Your full history, ready when you sell.',
         featEyebrow: 'Features', featTitle: 'Know when. Know what. Stay ahead.',
-        f1t: 'Know when', f1b: 'See what your car needs next and exactly when, by mileage and by time. Know before your engine suffers.',
-        f2t: 'Know what', f2b: 'Every oil change you did. Every part you replaced. Your full maintenance record, in your pocket.',
-        f3t: 'Snap the receipt', f3b: 'Take a photo of your service receipt and the app fills in the details for you.',
+        f1t: 'Know when', f1b: 'Oil, filters, belts, brakes, tires, battery and more. See what is coming and what is late, by km and by time.',
+        f2t: 'Know what', f2b: 'What was done, what was fitted, where, and how much you paid. Start with the old services you remember.',
+        f3t: 'Snap it. Skip the typing.', f3b: 'Photograph the receipt, the odometer or your car licence. The app fills in the details, and you check them.',
         f4t: 'Stay ahead', f4b: 'Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.',
         priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'One plan. Everything included. Cancel anytime.',
         pPlan: 'Carvalv Pro', pAmt: '249.99', pPer: 'EGP / year', pOffer1: 'First 100: 1 year free', pOffer2: 'Everyone else: 6 months free at launch',
         pbRt: 'Sell with proof, not promises', pbRtag: 'Coming soon', pbRb: 'One resale report with your full service history. Buyers see how you looked after the car.',
         pb1t: 'Never miss a service', pb1b: 'Know what is next and when, before it gets expensive.',
-        pb2t: 'See what your car really costs', pb2b: 'Your total maintenance spend, this year and last year.',
+        pb2t: 'See what your car really costs', pb2b: 'What you spent and which parts you changed, this year, last year and in total.',
         pb3t: 'Know the price before you go', pb3b: 'See what you paid last time, before you pay again.',
         pb4t: 'Never lose a receipt', pb4b: 'Take a photo. The details fill in and the receipt stays saved.',
-        pb5t: 'A schedule for your car', pb5b: 'Based on your model, with the source of each interval shown.',
+        pb5t: 'A schedule for your car', pb5b: 'Each item says if it is official, from the manual, or an estimate.',
         pb6t: 'All your cars in one place', pb6b: 'Yours and your family\'s, each with its own record.',
         pCta: 'Get it free', pFine: 'Free first. Then 249.99 EGP a year.',
         faqEyebrow: 'FAQ', faqTitle: 'Questions, answered.',
-        q1: 'When does the app launch?', a1: 'iPhone first, very soon. Android right after. People on the waitlist hear about it first.',
+        q1: 'When does the app launch?', a1: 'iPhone first, very soon. Android comes later. People on the waitlist hear about it first.',
         q2: 'How do I get the free year?', a2: 'Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.',
-        q3: 'Will it work for my car?', a3: "Yes, any brand and any model. We're checking official dealer schedules brand by brand. Until your brand is checked, the app uses standard maintenance intervals.",
-        q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. You can delete your account and all your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
+        q3: 'Will it work for my car?', a3: 'The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.',
+        q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. Your receipt photos are private, and we don\'t store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
         ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Join now and lock in your free year before the 100 spots are gone.',
         footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
         successMsg: "You're on the list ✓ — your free year is reserved.<br>We'll send you a confirmation the moment the app goes live.",
@@ -643,8 +656,8 @@
       ar: {
         navHow: 'إزاي بيشتغل', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'سجّل دلوقتي',
         badge: 'عرض يوم الإطلاق — سنة كاملة مجانًا لأول ١٠٠ مستخدم',
-        h1: 'ماضي ومستقبل <span>صيانة</span> سيارتك —<br>معروف ومخطط.',
-        sub: 'سجل صيانتك. تنبيهات صيانتك. سيارتك محمية. كل حاجة في تطبيق واحد.',
+        h1: 'ماضي ومستقبل <span>صيانة</span> عربيتك —<br>معروف ومخطط.',
+        sub: 'سجل صيانتك. تنبيهات صيانتك. عربيتك محمية. كل حاجة في تطبيق واحد.',
         formTitle: 'انضم للـ waitlist', spots: '١٠٠ مكان بس',
         labelEmail: 'الإيميل', labelPhone: 'رقم الواتساب', labelBrand: 'ماركة العربية',
         brandPlaceholder: 'اختار ماركة عربيتك', brandOther: 'ماركة تانية (اكتبها تحت)',
@@ -652,38 +665,39 @@
         otherBrandPlaceholder: 'اكتب ماركة عربيتك',
         submitBtn: 'احصل على سنة كاملة مجانًا',
         hint: '<b>أول ١٠٠ مستخدم: سنة كاملة مجانًا</b> يوم الإطلاق. الباقي: ٦ شهور مجانًا وقت الإطلاق.',
-        trust1: 'عربي + إنجليزي', trust2: 'كل الماركات في مصر', trust3: 'مش بنبيع بياناتك',
-        phCar: 'هيونداي إلنترا · ٢٠٢١', phTitle: 'حالة عربيتك', phKm: '٤٨٬٢٠٠ كم', phLog: 'سجّل الكيلو', phAlert: '٢ متأخر · ١ قريب',
-        ph1: 'تغيير زيت المحرك', ph1s: 'متأخر ١٬٢٠٠ كم', ph2: 'شمعات الإشعال', ph2s: 'متأخر ٣٬٥٠٠ كم',
-        ph3: 'زيت الفرامل', ph3s: 'باقي ٨٠٠ كم · حوالي ١٤ يوم', ph4: 'فلتر الهواء', ph4s: 'باقي ٤٬٥٠٠ كم', ph5: 'تدوير الكاوتش', ph5s: 'باقي ٩٬٨٠٠ كم',
-        tagOver: 'متأخر', tagSoon: 'قريب', tagGood: 'تمام',
-        notifNow: 'دلوقتي', notifText: 'تغيير الزيت متأخر ١٬٢٠٠ كم. احجزه قبل ما المحرك يدفع التمن.',
-        chipT: 'الصيانة اتسجلت', chipS: 'الفاتورة اتحفظت · ٦٥٠ جنيه',
+        trust1: 'عربي + إنجليزي', trust2: 'أكتر من ٥٧٠ موديل', trust3: 'مش بنبيع بياناتك',
+        phCar: 'هيونداي إلنترا · ٢٠٢١', phKm: '48,200 كم', phLog: 'حدّث العداد', phNow: 'اعملهم دلوقتي · حاجتين متأخرين', ph1: 'زيت الموتور والفلتر',
+        ph2: 'فلتر الهوا', phDone: 'عملتها', phSpent: 'صرفت في 2026', phSpentN: '3,400 جنيه',
+        phParts: 'قطع اتغيّرت', phPartsN: '4', phAll: 'كل اللي بنتابعه', ph1s: 'متأخر 1,200 كم',
+        ph1r: 'تغيير · حسب زيتك', ph3: 'زيت الفرامل', ph3s: 'فاضل 800 كم', ph3r: 'تغيير · حسب كتيّب Hyundai',
+        tagOver: 'متأخر', tagSoon: 'قرّب',
+        notifNow: 'دلوقتي', notifText: 'صيانتين متأخرين: زيت الموتور والفلتر، فلتر الهوا.',
+        chipT: 'الصيانة اتسجلت', chipS: 'الفاتورة اتحفظت · 650 جنيه',
         stat1: 'عربية مرخصة في مصر', stat2: 'من الأعطال ممكن تتمنع بصيانة منتظمة', stat3: 'مكان بس لسنة مجانًا',
         howEyebrow: 'إزاي بيشتغل', howTitle: 'تلات خطوات. وعربيتك تحت السيطرة.',
-        s1t: 'ضيف عربيتك', s1b: 'الماركة، الموديل، السنة والكيلومترات. وإحنا نجهزلك جدول الصيانة بتاعها.',
+        s1t: 'ضيف عربيتك', s1b: 'صوّر رخصة العربية، أو اختار عربيتك بإيدك. وجدول صيانتها يطلع جاهز.',
         s2t: 'هنفكرك', s2b: 'تنبيهات بالكيلومتر وبالوقت، فتعرف قبل ما حاجة تبوظ.',
-        s3t: 'خلي الإثبات معاك', s3b: 'سجّل كل صيانة بتكلفتها وصورة الفاتورة. تاريخ عربيتك كامل وجاهز لما تيجي تبيعها.',
+        s3t: 'خلي الإثبات معاك', s3b: 'سجّل كل صيانة: التكلفة والمركز والقطع وصورة الفاتورة. وضيف القديم كمان. تاريخ عربيتك كامل، جاهز وقت البيع.',
         featEyebrow: 'المميزات', featTitle: 'اعرف امتى. اعرف إيه. خليك قدام.',
-        f1t: 'اعرف امتى', f1b: 'اعرف عربيتك محتاجة إيه الجاي وامتى بالظبط، بالكيلومتر وبالوقت. قبل ما المحرك يعاني.',
-        f2t: 'اعرف إيه', f2b: 'كل زيت غيرته. كل قطعة بدلتها. سجل صيانة عربيتك كامل في جيبك.',
-        f3t: 'صوّر الفاتورة', f3b: 'صوّر فاتورة الصيانة، والتطبيق يملا التفاصيل لوحده.',
+        f1t: 'اعرف امتى', f1b: 'الزيت والفلاتر والسيور والفرامل والكاوتش والبطارية وأكتر. اعرف إيه اللي قرّب وإيه اللي اتأخر، بالكيلومتر وبالوقت.',
+        f2t: 'اعرف إيه', f2b: 'إيه اللي اتعمل، وركّبت إيه، وفين، ودفعت كام. وابدأ بالصيانات القديمة اللي فاكرها.',
+        f3t: 'صوّر، ومتكتبش', f3b: 'صوّر الفاتورة أو العداد أو رخصة العربية. التطبيق يملا البيانات، وإنت تراجعها.',
         f4t: 'خليك قدام', f4b: 'تاريخ عربيتك متوثق، صيانتها الجاية متخطط لها، وسعرها محفوظ. معمول لمصر، بالعربي والإنجليزي.',
         priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'باقة واحدة. فيها كل حاجة. تلغي في أي وقت.',
         pPlan: 'Carvalv Pro', pAmt: '٢٤٩٫٩٩', pPer: 'جنيه / سنة', pOffer1: 'أول ١٠٠: سنة كاملة مجانًا', pOffer2: 'الباقي: ٦ شهور مجانًا وقت الإطلاق',
         pbRt: 'بيع عربيتك بإثبات، مش بكلام', pbRtag: 'قريبًا', pbRb: 'تقرير واحد فيه تاريخ صيانتها كله. المشتري يشوف بنفسه إنك مهتم بيها.',
         pb1t: 'مفيش صيانة هتفوتك', pb1b: 'اعرف الجاي إيه وامتى، قبل ما التأخير يكلفك.',
-        pb2t: 'اعرف عربيتك بتكلفك كام', pb2b: 'كل اللي صرفته على الصيانة، السنة دي واللي فاتت.',
+        pb2t: 'اعرف عربيتك بتكلفك كام', pb2b: 'صرفت كام وغيّرت إيه، السنة دي واللي فاتت وكله على بعضه.',
         pb3t: 'اعرف السعر قبل ما تروح', pb3b: 'شوف دفعت كام المرة اللي فاتت، قبل ما تدفع تاني.',
         pb4t: 'ولا فاتورة هتضيع', pb4b: 'صوّرها. التفاصيل تتملي لوحدها والفاتورة تتحفظ.',
-        pb5t: 'جدول صيانة لعربيتك إنت', pb5b: 'على حسب الموديل، ومكتوب مصدر كل ميعاد.',
+        pb5t: 'جدول صيانة لعربيتك إنت', pb5b: 'كل بند مكتوب عليه رسمي، أو حسب الكتيّب، أو تقديري.',
         pb6t: 'كل عربياتك في مكان واحد', pb6b: 'عربيتك وعربيات العيلة، وكل واحدة بسجلها.',
         pCta: 'خدها مجانًا', pFine: 'مجانًا في الأول. وبعدها ٢٤٩٫٩٩ جنيه في السنة.',
         faqEyebrow: 'أسئلة', faqTitle: 'أسئلتك، وإجاباتها.',
-        q1: 'التطبيق هينزل امتى؟', a1: 'على الآيفون الأول، قريب جدًا. والأندرويد بعده على طول. اللي في الـ waitlist هيعرفوا الأول.',
+        q1: 'التطبيق هينزل امتى؟', a1: 'على الآيفون الأول، قريب جدًا. والأندرويد بعدين. اللي في الـ waitlist هيعرفوا الأول.',
         q2: 'إزاي آخد السنة المجانية؟', a2: 'سجّل في الـ waitlist. يوم الإطلاق، أول ١٠٠ واحد هيوصلهم كود شخصي لسنة Pro كاملة مجانًا.',
-        q3: 'هيشتغل مع عربيتي؟', a3: 'أيوه، أي ماركة وأي موديل. بنراجع جداول الصيانة الرسمية من التوكيلات ماركة ماركة، ولحد ما ماركتك تتراجع التطبيق بيستخدم مواعيد الصيانة القياسية.',
-        q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. تقدر تمسح حسابك وكل سجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
+        q3: 'هيشتغل مع عربيتي؟', a3: 'التطبيق فيه أكتر من ٥٧٠ موديل بنزين وهايبرد. كل بند في جدولك مكتوب عليه رسمي، أو حسب الكتيّب، أو تقديري. ولو لسه معندناش جدول لموديلك، هتاخد جدول عام ومكتوب عليه إنه تقديري. العربيات الكهربا لسه مش موجودة.',
+        q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. صور فواتيرك خاصة بيك، وصور رخصة العربية مش بنحفظها. تقدر تمسح حسابك وسجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
         ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'سجّل دلوقتي واحجز سنتك المجانية قبل ما الـ ١٠٠ مكان يخلصوا.',
         footerCopy: '© ٢٠٢٦ · مصنوع للطرق المصرية · carvalv.com', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'طُوِّر بواسطة Rudci',
         successMsg: 'انضممت للقائمة ✓ — سنة كاملة مجانًا محجوزة عليك.<br>هنبعتلك تأكيد على طول ما التطبيق يطلع.',
