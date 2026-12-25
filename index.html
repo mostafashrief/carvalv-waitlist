@@ -53,9 +53,6 @@
     html[lang="ar"] .btn { font-weight: 700; }
     .btn-primary { background: var(--orange); color: var(--black); box-shadow: 0 8px 30px -10px rgba(255,122,26,0.7); }
     .btn-primary:hover { transform: translateY(-1px); background: #FF8A33; }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .btn-ghost { background: transparent; color: var(--white); border: 1px solid var(--gray); }
-    .btn-ghost:hover { border-color: var(--orange); }
     .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 8px; box-shadow: none; }
 
     /* LANGUAGE MODAL */
@@ -98,38 +95,9 @@
     .hero-sub { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 28px; }
     html[lang="ar"] .hero-sub { font-size: 19px; }
 
-    /* FORM */
-    .form-card { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--gray); border-radius: 18px; padding: 18px; max-width: 520px; box-shadow: 0 24px 60px -30px rgba(0,0,0,0.9); }
-    .form-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .form-card-title { font-family: var(--display); font-weight: 600; font-size: 16px; }
-    .spots { font-family: var(--mono); font-size: 11px; color: var(--orange); background: var(--orange-soft); border: 1px solid var(--orange-line); padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
-    html[lang="ar"] .spots { font-size: 12px; font-weight: 700; }
-    .form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    html[lang="ar"] .field label { font-size: 13px; letter-spacing: 0; text-transform: none; }
-    .phone-row { display: flex; gap: 8px; direction: ltr; }
-    .phone-prefix { background: var(--black); border: 1px solid var(--gray); border-radius: 10px; padding: 0 12px; font-family: 'Space Mono', monospace; font-size: 14px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; }
-    input[type="email"], input[type="tel"], input[type="text"], select { width: 100%; min-width: 0; background: var(--black); border: 1px solid var(--gray); border-radius: 10px; padding: 13px 14px; font-size: 15px; color: var(--white); font-family: 'Space Grotesk', sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
-    input[type="email"], input[type="tel"] { direction: ltr; }
-    html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"] { text-align: right; }
-    input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
-    input::placeholder { color: var(--dim); }
-    select { cursor: pointer; appearance: none; -webkit-appearance: none; padding-inline-end: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9893' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-    html[dir="rtl"] select { background-position: left 14px center; font-family: 'Cairo', sans-serif; }
-    select option, select optgroup { background: var(--black); color: var(--white); }
-    #other-brand { margin-top: 8px; }
     .get-app { margin-bottom: 28px; }
     .get-app .btn { padding: 17px 30px; font-size: 18px; }
     .get-app p { font-size: 14px; color: var(--muted); margin-top: 12px; }
-    .form-card .btn { width: 100%; margin-top: 14px; padding: 15px 22px; font-size: 17px; }
-    .form-msg { text-align: center; margin-top: 12px; font-size: 14px; min-height: 0; }
-    .form-msg:empty { margin-top: 0; }
-    .form-msg.success { color: var(--teal); }
-    .form-msg.error { color: var(--red); }
-    .form-hint { font-size: 13px; color: var(--dim); margin-top: 14px; max-width: 520px; }
-    .form-hint b { color: var(--muted); font-weight: 600; }
     .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
     .trust span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
     .trust svg { width: 15px; height: 15px; color: var(--teal); flex-shrink: 0; }
@@ -270,8 +238,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; padding-bottom: 72px; }
       .hero-copy { text-align: center; }
       .get-app .btn { width: 100%; max-width: 520px; }
-      .hero-sub, .form-card, .form-hint { margin-inline: auto; }
-      .form-card { text-align: start; }
+      .hero-sub { margin-inline: auto; }
       .trust { justify-content: center; }
       .steps { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
       .feats { grid-template-columns: 1fr; }
@@ -284,7 +251,6 @@
       .nav-inner { height: 60px; }
       .logo img { width: 34px; height: 34px; }
       .nav-cta { display: none; }
-      .form-fields { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr; }
       .stat { padding: 24px; }
       .stat + .stat { border-inline-start: none; border-top: 1px solid var(--gray); }
@@ -371,53 +337,6 @@
             <p data-i18n="storeNote">6 months free, then 249.99 EGP a year. Cancel anytime.</p>
           </div>
 
-          <div class="form-card">
-            <div class="form-card-head">
-              <span class="form-card-title" data-i18n="formTitle">Want 1 year free instead?</span>
-              <span class="spots" data-i18n="spots">Only 100 spots</span>
-            </div>
-            <form id="waitlist-form" novalidate>
-              <div class="form-fields">
-                <div class="field full">
-                  <label for="email" data-i18n="labelEmail">Email</label>
-                  <input type="email" id="email" placeholder="your@email.com" autocomplete="email" />
-                </div>
-                <div class="field">
-                  <label for="phone" data-i18n="labelPhone">WhatsApp number</label>
-                  <div class="phone-row">
-                    <span class="phone-prefix">🇪🇬 +20</span>
-                    <input type="tel" id="phone" placeholder="010 xxxx xxxx" autocomplete="tel-national" inputmode="tel" />
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="car-brand" data-i18n="labelBrand">Car brand</label>
-                  <select id="car-brand" onchange="handleBrandChange(this.value)">
-                    <option value="" disabled selected data-i18n="brandPlaceholder">Select your brand</option>
-                    <optgroup label="Most popular in Egypt" data-i18n-label="grpPopular">
-                      <option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Mitsubishi</option><option>Chevrolet</option><option>Suzuki</option><option>MG</option><option>Lada</option><option>Skoda</option><option>Peugeot</option><option>Renault</option><option>Fiat</option>
-                    </optgroup>
-                    <optgroup label="European" data-i18n-label="grpEuropean">
-                      <option>BMW</option><option>Mercedes-Benz</option><option>Volkswagen</option><option>Audi</option><option>Opel</option><option>Citroën</option><option>Alfa Romeo</option><option>Volvo</option><option>SEAT</option><option>CUPRA</option><option>Dacia</option><option>Porsche</option><option>Land Rover</option><option>Jaguar</option><option>Mini</option>
-                    </optgroup>
-                    <optgroup label="Asian" data-i18n-label="grpAsian">
-                      <option>Honda</option><option>Mazda</option><option>Subaru</option><option>Isuzu</option><option>Lexus</option><option>Infiniti</option><option>Geely</option><option>BYD</option><option>Chery</option><option>Haval</option><option>BAIC</option><option>JAC</option><option>Dongfeng</option><option>Great Wall</option><option>Lifan</option><option>Brilliance</option><option>Changan</option><option>GAC</option><option>Jetour</option><option>OMODA</option><option>Exeed</option><option>Tank</option>
-                    </optgroup>
-                    <optgroup label="American" data-i18n-label="grpAmerican">
-                      <option>Ford</option><option>Jeep</option><option>Dodge</option><option>Cadillac</option><option>RAM</option><option>GMC</option>
-                    </optgroup>
-                    <optgroup label="Iranian" data-i18n-label="grpIranian">
-                      <option>Saipa</option><option>Iran Khodro</option>
-                    </optgroup>
-                    <option value="Other" data-i18n="brandOther">Other (type below)</option>
-                  </select>
-                  <input type="text" id="other-brand" placeholder="Type your car brand" data-i18n-ph="otherBrandPlaceholder" style="display:none;" aria-label="Car brand" />
-                </div>
-              </div>
-              <button type="submit" class="btn btn-ghost" id="submit-btn" data-i18n="submitBtn">Send me a free-year code</button>
-            </form>
-            <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
-          </div>
-          <p class="form-hint" data-i18n-html="hint"><b>For the first 100 people.</b> We send you a personal code. Use it before you start the 6 months free.</p>
           <div class="trust">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Arabic + English</span></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Over 570 car models</span></span>
@@ -469,7 +388,7 @@
       <div class="wrap stats-grid">
         <div class="stat"><div class="stat-num">11M+</div><div class="stat-label" data-i18n="stat1">Licensed vehicles in Egypt</div></div>
         <div class="stat"><div class="stat-num">570+</div><div class="stat-label" data-i18n="stat2">car models in the app</div></div>
-        <div class="stat"><div class="stat-num">100</div><div class="stat-label" data-i18n="stat3">spots for 1 year free</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat3">months free</div></div>
       </div>
     </div>
 
@@ -530,7 +449,7 @@
               <div class="price-name" data-i18n="pPlan">Carvalv Pro</div>
               <div class="price-amt"><b data-i18n="pAmt">249.99</b><span data-i18n="pPer">EGP / year</span></div>
             </div>
-            <div class="plan-offer"><b data-i18n="pOffer1">First 100: 1 year free</b><span data-i18n="pOffer2">Everyone else: 6 months free</span></div>
+            <div class="plan-offer"><b data-i18n="pOffer1">First 6 months free</b><span data-i18n="pOffer2">For every new subscriber</span></div>
           </div>
           <div class="plan-report">
             <div class="plan-report-head"><b data-i18n="pbRt">Sell with proof, not promises</b><span class="price-tag" data-i18n="pbRtag">Coming soon</span></div>
@@ -559,7 +478,7 @@
         </div>
         <div class="faq">
           <details><summary data-i18n="q1">Where can I get the app?</summary><p data-i18n="a1">On the App Store in Egypt, for iPhone. Android comes later.</p></details>
-          <details><summary data-i18n="q2">How do I get the free year?</summary><p data-i18n="a2">Leave your email and WhatsApp number in the form on this page. The first 100 people get a personal code for a full year of Pro, free. Use the code before you start the 6 months free.</p></details>
+          <details><summary data-i18n="q2">What happens after the 6 months?</summary><p data-i18n="a2">Your subscription continues at 249.99 EGP a year. Don't want it? Cancel at least 24 hours before the 6 months end, in iPhone Settings > Apple ID > Subscriptions, and you pay nothing.</p></details>
           <details><summary data-i18n="q3">Will it work for my car?</summary><p data-i18n="a3">The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.</p></details>
           <details><summary data-i18n="q4">Is my data safe?</summary><p data-i18n-html="a4">We don't sell your data or show you ads. Your receipt photos are private, and we don't store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
         </div>
@@ -614,13 +533,6 @@
         badge: 'Now on the App Store',
         h1: "The past and future of your car <span>maintenance</span> —<br>documented and planned.",
         sub: 'Your maintenance history. Your service reminders. Your car, protected. All in one app.',
-        formTitle: 'Want 1 year free instead?', spots: 'Only 100 spots',
-        labelEmail: 'Email', labelPhone: 'WhatsApp number', labelBrand: 'Car brand',
-        brandPlaceholder: 'Select your brand', brandOther: 'Other (type below)',
-        grpPopular: 'Most popular in Egypt', grpEuropean: 'European', grpAsian: 'Asian', grpAmerican: 'American', grpIranian: 'Iranian',
-        otherBrandPlaceholder: 'Type your car brand',
-        submitBtn: 'Send me a free-year code',
-        hint: '<b>For the first 100 people.</b> We send you a personal code. Use it before you start the 6 months free.',
         trust1: 'Arabic + English', trust2: 'Over 570 car models', trust3: 'We never sell your data',
         phCar: 'Hyundai Elantra · 2021', phKm: '48,200 km', phLog: 'Update km', phNow: 'Do these now · 2 overdue', ph1: 'Engine oil & filter',
         ph2: 'Air filter', phDone: 'I did this', phSpent: 'Spent in 2026', phSpentN: 'EGP 3,400',
@@ -629,7 +541,7 @@
         tagOver: 'Overdue', tagSoon: 'Due soon',
         notifNow: 'now', notifText: '2 services overdue: Engine oil & filter, Air filter.',
         chipT: 'Service logged', chipS: 'Receipt saved · EGP 650',
-        stat1: 'Licensed vehicles in Egypt', stat2: 'car models in the app', stat3: 'spots for 1 year free',
+        stat1: 'Licensed vehicles in Egypt', stat2: 'car models in the app', stat3: 'months free',
         howEyebrow: 'How it works', howTitle: 'Three steps. Your car, under control.',
         s1t: 'Add your car', s1b: 'Photograph your car licence, or pick your car yourself. Its maintenance schedule comes ready.',
         s2t: 'Get reminded', s2b: 'Alerts by kilometres and by time, so you know before something breaks.',
@@ -640,7 +552,7 @@
         f3t: 'Snap it. Skip the typing.', f3b: 'Photograph the receipt, the odometer or your car licence. The app fills in the details, and you check them.',
         f4t: 'Stay ahead', f4b: 'Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.',
         priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'One plan. Everything included. Cancel anytime.',
-        pPlan: 'Carvalv Pro', pAmt: '249.99', pPer: 'EGP / year', pOffer1: 'First 100: 1 year free', pOffer2: 'Everyone else: 6 months free',
+        pPlan: 'Carvalv Pro', pAmt: '249.99', pPer: 'EGP / year', pOffer1: 'First 6 months free', pOffer2: 'For every new subscriber',
         pbRt: 'Sell with proof, not promises', pbRtag: 'Coming soon', pbRb: 'One resale report with your full service history. Buyers see how you looked after the car.',
         pb1t: 'Never miss a service', pb1b: 'Know what is next and when, before it gets expensive.',
         pb2t: 'See what your car really costs', pb2b: 'What you spent and which parts you changed, this year, last year and in total.',
@@ -651,19 +563,11 @@
         pCta: 'Download for iPhone', pFine: '6 months free. Then 249.99 EGP a year.',
         faqEyebrow: 'FAQ', faqTitle: 'Questions, answered.',
         q1: 'Where can I get the app?', a1: 'On the App Store in Egypt, for iPhone. Android comes later.',
-        q2: 'How do I get the free year?', a2: 'Leave your email and WhatsApp number in the form on this page. The first 100 people get a personal code for a full year of Pro, free. Use the code before you start the 6 months free.',
+        q2: "What happens after the 6 months?", a2: "Your subscription continues at 249.99 EGP a year. Don't want it? Cancel at least 24 hours before the 6 months end, in iPhone Settings > Apple ID > Subscriptions, and you pay nothing.",
         q3: 'Will it work for my car?', a3: 'The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.',
         q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. Your receipt photos are private, and we don\'t store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
         ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Download the app, add your car, and see what it needs.',
         footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
-        successMsg: "You're on the list ✓<br>If you're in the first 100, we'll send your code by email or WhatsApp.",
-        errorDupe: "You're already on the list.",
-        errorGeneric: 'Something went wrong. Try again.',
-        errorEmail: 'Enter a valid email address.',
-        errorPhone: 'Enter a valid Egyptian phone number.',
-        errorBrand: 'Please select your car brand.',
-        errorOtherBrand: 'Please type your car brand.',
-        joining: 'Sending...', done: 'Done ✓',
       },
       ar: {
         navHow: 'بيشتغل إزاي', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'حمّل التطبيق', storeBtn: 'حمّل التطبيق للآيفون',
@@ -671,13 +575,6 @@
         badge: 'موجود دلوقتي على App Store',
         h1: 'ماضي ومستقبل <span>صيانة</span> عربيتك —<br>معروف ومتخطط.',
         sub: 'سجل صيانتك. تنبيهات صيانتك. عربيتك محمية. كل حاجة في تطبيق واحد.',
-        formTitle: 'عايز سنة كاملة مجانًا؟', spots: '١٠٠ مكان بس',
-        labelEmail: 'الإيميل', labelPhone: 'رقم الواتساب', labelBrand: 'ماركة العربية',
-        brandPlaceholder: 'اختار ماركة عربيتك', brandOther: 'ماركة تانية (اكتبها تحت)',
-        grpPopular: 'الأكثر انتشارًا في مصر', grpEuropean: 'أوروبي', grpAsian: 'آسيوي', grpAmerican: 'أمريكي', grpIranian: 'إيراني',
-        otherBrandPlaceholder: 'اكتب ماركة عربيتك',
-        submitBtn: 'ابعتولي كود السنة المجانية',
-        hint: '<b>لأول ١٠٠ شخص بس.</b> هنبعتلك كود خاص بيك. استخدمه قبل ما تبدأ الـ ٦ شهور المجانية.',
         trust1: 'عربي + إنجليزي', trust2: 'أكتر من ٥٧٠ موديل', trust3: 'مش بنبيع بياناتك',
         phCar: 'هيونداي إلنترا · ٢٠٢١', phKm: '48,200 كم', phLog: 'حدّث العداد', phNow: 'اعملهم دلوقتي · حاجتين متأخرين', ph1: 'زيت الموتور والفلتر',
         ph2: 'فلتر الهوا', phDone: 'عملتها', phSpent: 'صرفت في 2026', phSpentN: '3,400 جنيه',
@@ -686,7 +583,7 @@
         tagOver: 'متأخر', tagSoon: 'قرّب',
         notifNow: 'دلوقتي', notifText: 'صيانتين متأخرين: زيت الموتور والفلتر، فلتر الهوا.',
         chipT: 'الصيانة اتسجلت', chipS: 'الفاتورة اتحفظت · 650 جنيه',
-        stat1: 'مركبة مرخصة في مصر', stat2: 'موديل موجود في التطبيق', stat3: 'مكان بس لسنة مجانًا',
+        stat1: 'مركبة مرخصة في مصر', stat2: 'موديل موجود في التطبيق', stat3: 'شهور مجانًا',
         howEyebrow: 'بيشتغل إزاي', howTitle: 'تلات خطوات. وعربيتك تحت السيطرة.',
         s1t: 'ضيف عربيتك', s1b: 'صوّر رخصة العربية، أو اختار عربيتك بإيدك. وجدول صيانتها يطلع جاهز.',
         s2t: 'هنفكرك', s2b: 'تنبيهات بالكيلومتر وبالوقت، فتعرف قبل ما حاجة تبوظ.',
@@ -697,7 +594,7 @@
         f3t: 'صوّر، ومتكتبش', f3b: 'صوّر الفاتورة أو العداد أو رخصة العربية. التطبيق يملا البيانات، وإنت تراجعها.',
         f4t: 'خليك سابق بخطوة', f4b: 'تاريخ عربيتك متوثق، صيانتها الجاية متخطط لها، وسعرها محفوظ. معمول لمصر، بالعربي والإنجليزي.',
         priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'باقة واحدة. فيها كل حاجة. تلغي في أي وقت.',
-        pPlan: 'Carvalv Pro', pAmt: '٢٤٩٫٩٩', pPer: 'جنيه / سنة', pOffer1: 'أول ١٠٠ شخص: سنة كاملة مجانًا', pOffer2: 'الباقي: ٦ شهور مجانًا',
+        pPlan: 'Carvalv Pro', pAmt: '٢٤٩٫٩٩', pPer: 'جنيه / سنة', pOffer1: 'أول ٦ شهور مجانًا', pOffer2: 'لكل مشترك جديد',
         pbRt: 'بيع عربيتك بإثبات، مش بكلام', pbRtag: 'قريبًا', pbRb: 'تقرير واحد فيه تاريخ صيانتها كله. المشتري يشوف بنفسه إنك مهتم بيها.',
         pb1t: 'مفيش صيانة هتفوتك', pb1b: 'اعرف الجاي إيه وإمتى، قبل ما التأخير يكلفك.',
         pb2t: 'اعرف عربيتك بتكلفك كام', pb2b: 'صرفت كام وغيّرت إيه، السنة دي واللي فاتت وكله على بعضه.',
@@ -708,27 +605,15 @@
         pCta: 'حمّل التطبيق للآيفون', pFine: '٦ شهور مجانًا. وبعدها ٢٤٩٫٩٩ جنيه في السنة.',
         faqEyebrow: 'أسئلة', faqTitle: 'أسئلتك، وإجاباتها.',
         q1: 'أحمّل التطبيق منين؟', a1: 'من App Store في مصر، للآيفون. والأندرويد بعدين.',
-        q2: 'إزاي آخد السنة المجانية؟', a2: 'سيب إيميلك ورقم الواتساب في الفورم اللي في الصفحة دي. أول ١٠٠ شخص هيوصلهم كود خاص لسنة Pro كاملة مجانًا. استخدم الكود قبل ما تبدأ الـ ٦ شهور المجانية.',
+        q2: "بعد الـ ٦ شهور هيحصل إيه؟", a2: "اشتراكك بيكمل بـ ٢٤٩٫٩٩ جنيه في السنة. مش عايز تكمل؟ الغيه قبل نهاية الـ ٦ شهور بـ ٢٤ ساعة على الأقل، من إعدادات الآيفون ← Apple ID ← الاشتراكات، ومش هتدفع حاجة.",
         q3: 'هيشتغل مع عربيتي؟', a3: 'التطبيق فيه أكتر من ٥٧٠ موديل بنزين وهايبرد. كل بند في جدولك مكتوب عليه رسمي، أو حسب الكتالوج، أو تقديري. ولو لسه معندناش جدول لموديلك، هتاخد جدول عام ومكتوب عليه إنه تقديري. العربيات الكهربا لسه مش موجودة.',
         q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. صور فواتيرك خاصة بيك، وصور رخصة العربية مش بنحفظها. تقدر تمسح حسابك وسجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
         ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'حمّل التطبيق، ضيف عربيتك، وشوف محتاجة إيه.',
         footerCopy: '© ٢٠٢٦ · معمول لشوارع مصر · carvalv.com', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'من تطوير Rudci',
-        successMsg: 'اسمك اتسجل ✓<br>لو إنت من أول ١٠٠، هنبعتلك الكود على الإيميل أو الواتساب.',
-        errorDupe: 'إنت مسجل معانا قبل كده.',
-        errorGeneric: 'فيه مشكلة. حاول تاني.',
-        errorEmail: 'اكتب إيميل صحيح.',
-        errorPhone: 'اكتب رقم موبايل مصري صحيح.',
-        errorBrand: 'اختار ماركة عربيتك.',
-        errorOtherBrand: 'اكتب ماركة عربيتك.',
-        joining: 'بيتبعت...', done: 'تم ✓',
       }
     };
 
     let currentLang = localStorage.getItem('carvalv_lang') || null;
-
-    function handleBrandChange(val) {
-      document.getElementById('other-brand').style.display = val === 'Other' ? 'block' : 'none';
-    }
 
     function applyLang(lang) {
       const t = copy[lang];
@@ -736,8 +621,6 @@
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] != null) el.textContent = t[k]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] != null) el.innerHTML = t[k]; });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (t[k] != null) el.placeholder = t[k]; });
-      document.querySelectorAll('[data-i18n-label]').forEach(el => { const k = el.dataset.i18nLabel; if (t[k] != null) el.label = t[k]; });
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
       currentLang = lang;
@@ -816,67 +699,6 @@
 
     if (attribution && attribution.ref) trackVisit(attribution.ref);
 
-    document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const lang = currentLang || 'en';
-      const t = copy[lang];
-      const msg = document.getElementById('form-msg');
-      const submitBtn = document.getElementById('submit-btn');
-
-      const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.replace(/\D/g, '');
-      const brandSelect = document.getElementById('car-brand').value;
-      const otherBrand = document.getElementById('other-brand').value.trim();
-      const brand = brandSelect === 'Other' ? otherBrand : brandSelect;
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msg.textContent = t.errorEmail; msg.className = 'form-msg error'; return;
-      }
-      if (!phone || phone.length < 10) {
-        msg.textContent = t.errorPhone; msg.className = 'form-msg error'; return;
-      }
-      if (!brandSelect) {
-        msg.textContent = t.errorBrand; msg.className = 'form-msg error'; return;
-      }
-      if (brandSelect === 'Other' && !otherBrand) {
-        msg.textContent = t.errorOtherBrand; msg.className = 'form-msg error'; return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = t.joining;
-      msg.textContent = ''; msg.className = 'form-msg';
-
-      const base = { email, phone: '+20' + phone, car_brand: brand, language: lang };
-      const attr = {};
-      if (attribution) ['ref', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { if (attribution[k]) attr[k] = attribution[k]; });
-      const insert = body => fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Prefer': 'return=minimal' },
-        body: JSON.stringify(body),
-      });
-
-      try {
-        let res = await insert({ ...base, ...attr });
-        // Never lose a sign-up over attribution: if the columns are missing or a value
-        // is rejected (400), retry without it.
-        if (res.status === 400 && Object.keys(attr).length) res = await insert(base);
-        if (res.status === 201) {
-          msg.innerHTML = t.successMsg; msg.className = 'form-msg success';
-          document.getElementById('email').value = '';
-          document.getElementById('phone').value = '';
-          document.getElementById('car-brand').value = '';
-          document.getElementById('other-brand').value = '';
-          document.getElementById('other-brand').style.display = 'none';
-          submitBtn.textContent = t.done;
-        } else if (res.status === 409) {
-          msg.textContent = t.errorDupe; msg.className = 'form-msg error';
-          submitBtn.disabled = false; submitBtn.textContent = t.submitBtn;
-        } else { throw new Error(); }
-      } catch {
-        msg.textContent = t.errorGeneric; msg.className = 'form-msg error';
-        submitBtn.disabled = false; submitBtn.textContent = t.submitBtn;
-      }
-    });
   </script>
 </body>
 </html>
