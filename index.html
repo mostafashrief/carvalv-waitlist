@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>carvalv — The past and future of your car, documented and planned.</title>
-  <meta name="description" content="Document your car's past. Plan your car's future. All your maintenance in one place. First 100 users: 1 year free on launch day." />
+  <meta name="description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone. 6 months free." />
+  <meta name="apple-itunes-app" content="app-id=6822267508" />
   <meta name="theme-color" content="#111110" />
   <meta property="og:title" content="carvalv — The past and future of your car, documented and planned." />
-  <meta property="og:description" content="Document your car's past. Plan your car's future. All your maintenance in one place. First 100 users: 1 year free on launch day." />
+  <meta property="og:description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone. 6 months free." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -119,7 +120,10 @@
     html[dir="rtl"] select { background-position: left 14px center; font-family: 'Cairo', sans-serif; }
     select option, select optgroup { background: var(--black); color: var(--white); }
     #other-brand { margin-top: 8px; }
-    .form-card .btn-primary { width: 100%; margin-top: 14px; padding: 15px 22px; font-size: 17px; }
+    .get-app { margin-bottom: 28px; }
+    .get-app .btn { padding: 17px 30px; font-size: 18px; }
+    .get-app p { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    .form-card .btn { width: 100%; margin-top: 14px; padding: 15px 22px; font-size: 17px; }
     .form-msg { text-align: center; margin-top: 12px; font-size: 14px; min-height: 0; }
     .form-msg:empty { margin-top: 0; }
     .form-msg.success { color: var(--teal); }
@@ -265,6 +269,7 @@
       .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; padding-bottom: 72px; }
       .hero-copy { text-align: center; }
+      .get-app .btn { width: 100%; max-width: 520px; }
       .hero-sub, .form-card, .form-hint { margin-inline: auto; }
       .form-card { text-align: start; }
       .trust { justify-content: center; }
@@ -347,7 +352,7 @@
           <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
           <button id="btn-ar" onclick="setLang('ar')">ع</button>
         </div>
-        <a href="#join" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">Join waitlist</a>
+        <a href="https://apps.apple.com/eg/app/carvalv/id6822267508" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">Get the app</a>
       </div>
     </div>
   </nav>
@@ -357,13 +362,18 @@
     <section class="hero" id="join">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="badge">Launch day offer — 1 year free for the first 100 users</span></div>
+          <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="badge">Now on the App Store</span></div>
           <h1 data-i18n-html="h1">The past and future of your car <span>maintenance</span> —<br>documented and planned.</h1>
           <p class="hero-sub" data-i18n="sub">Your maintenance history. Your service reminders. Your car, protected. All in one app.</p>
 
+          <div class="get-app">
+            <a href="https://apps.apple.com/eg/app/carvalv/id6822267508" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="storeBtn">Download for iPhone</a>
+            <p data-i18n="storeNote">6 months free, then 249.99 EGP a year. Cancel anytime.</p>
+          </div>
+
           <div class="form-card">
             <div class="form-card-head">
-              <span class="form-card-title" data-i18n="formTitle">Join the waitlist</span>
+              <span class="form-card-title" data-i18n="formTitle">Want 1 year free instead?</span>
               <span class="spots" data-i18n="spots">Only 100 spots</span>
             </div>
             <form id="waitlist-form" novalidate>
@@ -403,11 +413,11 @@
                   <input type="text" id="other-brand" placeholder="Type your car brand" data-i18n-ph="otherBrandPlaceholder" style="display:none;" aria-label="Car brand" />
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="submitBtn">Get 1 year free</button>
+              <button type="submit" class="btn btn-ghost" id="submit-btn" data-i18n="submitBtn">Send me a free-year code</button>
             </form>
             <p class="form-msg" id="form-msg" role="alert" aria-live="polite"></p>
           </div>
-          <p class="form-hint" data-i18n-html="hint"><b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.</p>
+          <p class="form-hint" data-i18n-html="hint"><b>For the first 100 people.</b> We send you a personal code. Use it before you start the 6 months free.</p>
           <div class="trust">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Arabic + English</span></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Over 570 car models</span></span>
@@ -520,7 +530,7 @@
               <div class="price-name" data-i18n="pPlan">Carvalv Pro</div>
               <div class="price-amt"><b data-i18n="pAmt">249.99</b><span data-i18n="pPer">EGP / year</span></div>
             </div>
-            <div class="plan-offer"><b data-i18n="pOffer1">First 100: 1 year free</b><span data-i18n="pOffer2">Everyone else: 6 months free at launch</span></div>
+            <div class="plan-offer"><b data-i18n="pOffer1">First 100: 1 year free</b><span data-i18n="pOffer2">Everyone else: 6 months free</span></div>
           </div>
           <div class="plan-report">
             <div class="plan-report-head"><b data-i18n="pbRt">Sell with proof, not promises</b><span class="price-tag" data-i18n="pbRtag">Coming soon</span></div>
@@ -534,8 +544,8 @@
             <li><div><b data-i18n="pb5t">A schedule for your car</b><span data-i18n="pb5b">Each item says if it is official, from the manual, or an estimate.</span></div></li>
             <li><div><b data-i18n="pb6t">All your cars in one place</b><span data-i18n="pb6b">Yours and your family's, each with its own record.</span></div></li>
           </ul>
-          <a href="#join" class="btn btn-primary" data-i18n="pCta">Get it free</a>
-          <p class="plan-fine" data-i18n="pFine">Free first. Then 249.99 EGP a year.</p>
+          <a href="https://apps.apple.com/eg/app/carvalv/id6822267508" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="pCta">Download for iPhone</a>
+          <p class="plan-fine" data-i18n="pFine">6 months free. Then 249.99 EGP a year.</p>
         </div>
       </div>
     </section>
@@ -548,8 +558,8 @@
           <h2 data-i18n="faqTitle">Questions, answered.</h2>
         </div>
         <div class="faq">
-          <details><summary data-i18n="q1">When does the app launch?</summary><p data-i18n="a1">iPhone first, very soon. Android comes later. People on the waitlist hear about it first.</p></details>
-          <details><summary data-i18n="q2">How do I get the free year?</summary><p data-i18n="a2">Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.</p></details>
+          <details><summary data-i18n="q1">Where can I get the app?</summary><p data-i18n="a1">On the App Store in Egypt, for iPhone. Android comes later.</p></details>
+          <details><summary data-i18n="q2">How do I get the free year?</summary><p data-i18n="a2">Leave your email and WhatsApp number in the form on this page. The first 100 people get a personal code for a full year of Pro, free. Use the code before you start the 6 months free.</p></details>
           <details><summary data-i18n="q3">Will it work for my car?</summary><p data-i18n="a3">The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.</p></details>
           <details><summary data-i18n="q4">Is my data safe?</summary><p data-i18n-html="a4">We don't sell your data or show you ads. Your receipt photos are private, and we don't store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
         </div>
@@ -561,8 +571,8 @@
       <div class="wrap">
         <div class="cta-box">
           <h2 data-i18n="ctaTitle">Your car's history starts with the next service.</h2>
-          <p data-i18n="ctaSub">Join now and lock in your free year before the 100 spots are gone.</p>
-          <a href="#join" class="btn" data-i18n="submitBtn">Get 1 year free</a>
+          <p data-i18n="ctaSub">Download the app, add your car, and see what it needs.</p>
+          <a href="https://apps.apple.com/eg/app/carvalv/id6822267508" target="_blank" rel="noopener" class="btn" data-i18n="storeBtn">Download for iPhone</a>
         </div>
       </div>
     </section>
@@ -599,17 +609,18 @@
 
     const copy = {
       en: {
-        navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navFaq: 'FAQ', navCta: 'Join waitlist',
-        badge: 'Launch day offer — 1 year free for the first 100 users',
+        navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navFaq: 'FAQ', navCta: 'Get the app', storeBtn: 'Download for iPhone',
+        storeNote: '6 months free, then 249.99 EGP a year. Cancel anytime.',
+        badge: 'Now on the App Store',
         h1: "The past and future of your car <span>maintenance</span> —<br>documented and planned.",
         sub: 'Your maintenance history. Your service reminders. Your car, protected. All in one app.',
-        formTitle: 'Join the waitlist', spots: 'Only 100 spots',
+        formTitle: 'Want 1 year free instead?', spots: 'Only 100 spots',
         labelEmail: 'Email', labelPhone: 'WhatsApp number', labelBrand: 'Car brand',
         brandPlaceholder: 'Select your brand', brandOther: 'Other (type below)',
         grpPopular: 'Most popular in Egypt', grpEuropean: 'European', grpAsian: 'Asian', grpAmerican: 'American', grpIranian: 'Iranian',
         otherBrandPlaceholder: 'Type your car brand',
-        submitBtn: 'Get 1 year free',
-        hint: '<b>First 100 users: 1 year free</b> on launch day. Everyone else: 6 months free at launch.',
+        submitBtn: 'Send me a free-year code',
+        hint: '<b>For the first 100 people.</b> We send you a personal code. Use it before you start the 6 months free.',
         trust1: 'Arabic + English', trust2: 'Over 570 car models', trust3: 'We never sell your data',
         phCar: 'Hyundai Elantra · 2021', phKm: '48,200 km', phLog: 'Update km', phNow: 'Do these now · 2 overdue', ph1: 'Engine oil & filter',
         ph2: 'Air filter', phDone: 'I did this', phSpent: 'Spent in 2026', phSpentN: 'EGP 3,400',
@@ -629,7 +640,7 @@
         f3t: 'Snap it. Skip the typing.', f3b: 'Photograph the receipt, the odometer or your car licence. The app fills in the details, and you check them.',
         f4t: 'Stay ahead', f4b: 'Your history proven, your next services planned, your resale value protected. Built for Egypt, in Arabic and English.',
         priceEyebrow: 'Pricing', priceTitle: 'Simple pricing. No surprises.', priceSub: 'One plan. Everything included. Cancel anytime.',
-        pPlan: 'Carvalv Pro', pAmt: '249.99', pPer: 'EGP / year', pOffer1: 'First 100: 1 year free', pOffer2: 'Everyone else: 6 months free at launch',
+        pPlan: 'Carvalv Pro', pAmt: '249.99', pPer: 'EGP / year', pOffer1: 'First 100: 1 year free', pOffer2: 'Everyone else: 6 months free',
         pbRt: 'Sell with proof, not promises', pbRtag: 'Coming soon', pbRb: 'One resale report with your full service history. Buyers see how you looked after the car.',
         pb1t: 'Never miss a service', pb1b: 'Know what is next and when, before it gets expensive.',
         pb2t: 'See what your car really costs', pb2b: 'What you spent and which parts you changed, this year, last year and in total.',
@@ -637,40 +648,41 @@
         pb4t: 'Never lose a receipt', pb4b: 'Take a photo. The details fill in and the receipt stays saved.',
         pb5t: 'A schedule for your car', pb5b: 'Each item says if it is official, from the manual, or an estimate.',
         pb6t: 'All your cars in one place', pb6b: 'Yours and your family\'s, each with its own record.',
-        pCta: 'Get it free', pFine: 'Free first. Then 249.99 EGP a year.',
+        pCta: 'Download for iPhone', pFine: '6 months free. Then 249.99 EGP a year.',
         faqEyebrow: 'FAQ', faqTitle: 'Questions, answered.',
-        q1: 'When does the app launch?', a1: 'iPhone first, very soon. Android comes later. People on the waitlist hear about it first.',
-        q2: 'How do I get the free year?', a2: 'Join the waitlist. On launch day, the first 100 people get a personal code for a full year of Pro, free.',
+        q1: 'Where can I get the app?', a1: 'On the App Store in Egypt, for iPhone. Android comes later.',
+        q2: 'How do I get the free year?', a2: 'Leave your email and WhatsApp number in the form on this page. The first 100 people get a personal code for a full year of Pro, free. Use the code before you start the 6 months free.',
         q3: 'Will it work for my car?', a3: 'The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.',
         q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. Your receipt photos are private, and we don\'t store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
-        ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Join now and lock in your free year before the 100 spots are gone.',
+        ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Download the app, add your car, and see what it needs.',
         footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
-        successMsg: "You're on the list ✓ — your free year is reserved.<br>We'll send you a confirmation the moment the app goes live.",
+        successMsg: "You're on the list ✓<br>If you're in the first 100, we'll send your code by email or WhatsApp.",
         errorDupe: "You're already on the list.",
         errorGeneric: 'Something went wrong. Try again.',
         errorEmail: 'Enter a valid email address.',
         errorPhone: 'Enter a valid Egyptian phone number.',
         errorBrand: 'Please select your car brand.',
         errorOtherBrand: 'Please type your car brand.',
-        joining: 'Joining...', done: 'Done ✓',
+        joining: 'Sending...', done: 'Done ✓',
       },
       ar: {
-        navHow: 'إزاي بيشتغل', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'سجّل دلوقتي',
-        badge: 'عرض يوم الإطلاق — سنة كاملة مجانًا لأول ١٠٠ مستخدم',
+        navHow: 'إزاي بيشتغل', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'حمّل التطبيق', storeBtn: 'حمّل التطبيق للآيفون',
+        storeNote: '٦ شهور مجانًا، وبعدها ٢٤٩٫٩٩ جنيه في السنة. تلغي في أي وقت.',
+        badge: 'موجود دلوقتي على App Store',
         h1: 'ماضي ومستقبل <span>صيانة</span> عربيتك —<br>معروف ومخطط.',
         sub: 'سجل صيانتك. تنبيهات صيانتك. عربيتك محمية. كل حاجة في تطبيق واحد.',
-        formTitle: 'انضم للـ waitlist', spots: '١٠٠ مكان بس',
+        formTitle: 'عايز سنة كاملة مجانًا؟', spots: '١٠٠ مكان بس',
         labelEmail: 'الإيميل', labelPhone: 'رقم الواتساب', labelBrand: 'ماركة العربية',
         brandPlaceholder: 'اختار ماركة عربيتك', brandOther: 'ماركة تانية (اكتبها تحت)',
         grpPopular: 'الأكثر انتشارًا في مصر', grpEuropean: 'أوروبي', grpAsian: 'آسيوي', grpAmerican: 'أمريكي', grpIranian: 'إيراني',
         otherBrandPlaceholder: 'اكتب ماركة عربيتك',
-        submitBtn: 'احصل على سنة كاملة مجانًا',
-        hint: '<b>أول ١٠٠ مستخدم: سنة كاملة مجانًا</b> يوم الإطلاق. الباقي: ٦ شهور مجانًا وقت الإطلاق.',
+        submitBtn: 'ابعتولي كود السنة المجانية',
+        hint: '<b>لأول ١٠٠ شخص بس.</b> هنبعتلك كود خاص بيك. استخدمه قبل ما تبدأ الـ ٦ شهور المجانية.',
         trust1: 'عربي + إنجليزي', trust2: 'أكتر من ٥٧٠ موديل', trust3: 'مش بنبيع بياناتك',
         phCar: 'هيونداي إلنترا · ٢٠٢١', phKm: '48,200 كم', phLog: 'حدّث العداد', phNow: 'اعملهم دلوقتي · حاجتين متأخرين', ph1: 'زيت الموتور والفلتر',
         ph2: 'فلتر الهوا', phDone: 'عملتها', phSpent: 'صرفت في 2026', phSpentN: '3,400 جنيه',
         phParts: 'قطع اتغيّرت', phPartsN: '4', phAll: 'كل اللي بنتابعه', ph1s: 'متأخر 1,200 كم',
-        ph1r: 'تغيير · حسب زيتك', ph3: 'زيت الفرامل', ph3s: 'فاضل 800 كم', ph3r: 'تغيير · حسب كتيّب Hyundai',
+        ph1r: 'تغيير · حسب زيتك', ph3: 'زيت الفرامل', ph3s: 'فاضل 800 كم', ph3r: 'تغيير · حسب كتالوج Hyundai',
         tagOver: 'متأخر', tagSoon: 'قرّب',
         notifNow: 'دلوقتي', notifText: 'صيانتين متأخرين: زيت الموتور والفلتر، فلتر الهوا.',
         chipT: 'الصيانة اتسجلت', chipS: 'الفاتورة اتحفظت · 650 جنيه',
@@ -685,30 +697,30 @@
         f3t: 'صوّر، ومتكتبش', f3b: 'صوّر الفاتورة أو العداد أو رخصة العربية. التطبيق يملا البيانات، وإنت تراجعها.',
         f4t: 'خليك قدام', f4b: 'تاريخ عربيتك متوثق، صيانتها الجاية متخطط لها، وسعرها محفوظ. معمول لمصر، بالعربي والإنجليزي.',
         priceEyebrow: 'الأسعار', priceTitle: 'سعر واضح. من غير مفاجآت.', priceSub: 'باقة واحدة. فيها كل حاجة. تلغي في أي وقت.',
-        pPlan: 'Carvalv Pro', pAmt: '٢٤٩٫٩٩', pPer: 'جنيه / سنة', pOffer1: 'أول ١٠٠: سنة كاملة مجانًا', pOffer2: 'الباقي: ٦ شهور مجانًا وقت الإطلاق',
+        pPlan: 'Carvalv Pro', pAmt: '٢٤٩٫٩٩', pPer: 'جنيه / سنة', pOffer1: 'أول ١٠٠: سنة كاملة مجانًا', pOffer2: 'الباقي: ٦ شهور مجانًا',
         pbRt: 'بيع عربيتك بإثبات، مش بكلام', pbRtag: 'قريبًا', pbRb: 'تقرير واحد فيه تاريخ صيانتها كله. المشتري يشوف بنفسه إنك مهتم بيها.',
         pb1t: 'مفيش صيانة هتفوتك', pb1b: 'اعرف الجاي إيه وامتى، قبل ما التأخير يكلفك.',
         pb2t: 'اعرف عربيتك بتكلفك كام', pb2b: 'صرفت كام وغيّرت إيه، السنة دي واللي فاتت وكله على بعضه.',
         pb3t: 'اعرف السعر قبل ما تروح', pb3b: 'شوف دفعت كام المرة اللي فاتت، قبل ما تدفع تاني.',
         pb4t: 'ولا فاتورة هتضيع', pb4b: 'صوّرها. التفاصيل تتملي لوحدها والفاتورة تتحفظ.',
-        pb5t: 'جدول صيانة لعربيتك إنت', pb5b: 'كل بند مكتوب عليه رسمي، أو حسب الكتيّب، أو تقديري.',
+        pb5t: 'جدول صيانة لعربيتك إنت', pb5b: 'كل بند مكتوب عليه رسمي، أو حسب الكتالوج، أو تقديري.',
         pb6t: 'كل عربياتك في مكان واحد', pb6b: 'عربيتك وعربيات العيلة، وكل واحدة بسجلها.',
-        pCta: 'خدها مجانًا', pFine: 'مجانًا في الأول. وبعدها ٢٤٩٫٩٩ جنيه في السنة.',
+        pCta: 'حمّل التطبيق للآيفون', pFine: '٦ شهور مجانًا. وبعدها ٢٤٩٫٩٩ جنيه في السنة.',
         faqEyebrow: 'أسئلة', faqTitle: 'أسئلتك، وإجاباتها.',
-        q1: 'التطبيق هينزل امتى؟', a1: 'على الآيفون الأول، قريب جدًا. والأندرويد بعدين. اللي في الـ waitlist هيعرفوا الأول.',
-        q2: 'إزاي آخد السنة المجانية؟', a2: 'سجّل في الـ waitlist. يوم الإطلاق، أول ١٠٠ واحد هيوصلهم كود شخصي لسنة Pro كاملة مجانًا.',
-        q3: 'هيشتغل مع عربيتي؟', a3: 'التطبيق فيه أكتر من ٥٧٠ موديل بنزين وهايبرد. كل بند في جدولك مكتوب عليه رسمي، أو حسب الكتيّب، أو تقديري. ولو لسه معندناش جدول لموديلك، هتاخد جدول عام ومكتوب عليه إنه تقديري. العربيات الكهربا لسه مش موجودة.',
+        q1: 'أحمّل التطبيق منين؟', a1: 'من App Store في مصر، للآيفون. والأندرويد بعدين.',
+        q2: 'إزاي آخد السنة المجانية؟', a2: 'سيب إيميلك ورقم الواتساب في الفورم اللي في الصفحة دي. أول ١٠٠ شخص هيوصلهم كود خاص لسنة Pro كاملة مجانًا. استخدم الكود قبل ما تبدأ الـ ٦ شهور المجانية.',
+        q3: 'هيشتغل مع عربيتي؟', a3: 'التطبيق فيه أكتر من ٥٧٠ موديل بنزين وهايبرد. كل بند في جدولك مكتوب عليه رسمي، أو حسب الكتالوج، أو تقديري. ولو لسه معندناش جدول لموديلك، هتاخد جدول عام ومكتوب عليه إنه تقديري. العربيات الكهربا لسه مش موجودة.',
         q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. صور فواتيرك خاصة بيك، وصور رخصة العربية مش بنحفظها. تقدر تمسح حسابك وسجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
-        ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'سجّل دلوقتي واحجز سنتك المجانية قبل ما الـ ١٠٠ مكان يخلصوا.',
+        ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'حمّل التطبيق، ضيف عربيتك، وشوف محتاجة إيه.',
         footerCopy: '© ٢٠٢٦ · مصنوع للطرق المصرية · carvalv.com', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'طُوِّر بواسطة Rudci',
-        successMsg: 'انضممت للقائمة ✓ — سنة كاملة مجانًا محجوزة عليك.<br>هنبعتلك تأكيد على طول ما التطبيق يطلع.',
+        successMsg: 'اسمك اتسجل ✓<br>لو إنت من أول ١٠٠، هنبعتلك الكود على الإيميل أو الواتساب.',
         errorDupe: 'إنت بالفعل في القائمة.',
         errorGeneric: 'في مشكلة. حاول تاني.',
         errorEmail: 'اكتب إيميل صحيح.',
         errorPhone: 'اكتب رقم موبايل مصري صحيح.',
         errorBrand: 'اختار ماركة عربيتك.',
         errorOtherBrand: 'اكتب ماركة عربيتك.',
-        joining: 'بيتسجل...', done: 'تم ✓',
+        joining: 'بيتبعت...', done: 'تم ✓',
       }
     };
 
