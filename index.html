@@ -211,6 +211,14 @@
     .faq details p a { color: var(--orange); }
 
     /* FINAL CTA */
+    .and-form { max-width: 520px; margin: 0 auto; }
+    .and-form label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .and-row { display: flex; gap: 10px; }
+    .and-row input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--white); background: var(--card); border: 1px solid var(--steel); border-radius: 10px; padding: 14px 16px; }
+    .and-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .and-note a { color: var(--orange); }
+    .and-msg { font-size: 16px; margin-top: 12px; min-height: 24px; }
+    @media (max-width: 480px) { .and-row { flex-direction: column; } }
     .cta-band { padding: 0 0 104px; }
     .cta-box { position: relative; overflow: hidden; border-radius: 24px; background: var(--orange); color: var(--black); padding: 64px 40px; text-align: center; }
     .cta-box::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,0.28), transparent 45%), radial-gradient(circle at 10% 100%, rgba(0,0,0,0.18), transparent 50%); pointer-events: none; }
@@ -485,6 +493,25 @@
       </div>
     </section>
 
+    <!-- ANDROID WAITING LIST: remove it the day Android is live, and set PLAY_LIVE in app/index.html -->
+    <section class="block" id="android" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head center" style="margin-bottom:24px">
+          <h2 data-i18n="andTitle">On Android? Be the first to know.</h2>
+          <p class="sec-sub" data-i18n="andSub">We are working on it. Leave your email and we'll write to you when it's on Google Play.</p>
+        </div>
+        <form class="and-form" id="android-form">
+          <label for="android-email" data-i18n="andLabel">Your email</label>
+          <div class="and-row">
+            <input id="android-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@gmail.com" />
+            <button class="btn btn-primary" data-i18n="andBtn">Tell me</button>
+          </div>
+          <p class="and-note" data-i18n-html="andConsent">By tapping "Tell me" you agree that we email you about Carvalv for Android: an invitation to try it early, and the day it's live. Nothing else. <a href="/privacy">Privacy policy</a></p>
+          <p class="and-msg" id="android-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <section class="cta-band">
       <div class="wrap">
@@ -505,6 +532,7 @@
       </div>
       <div class="foot-links">
         <a href="mailto:carvalvapp@gmail.com" dir="ltr">carvalvapp@gmail.com</a>
+        <a href="/help" data-i18n="footerHelp">Help</a>
         <a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a>
         <a href="https://www.rudci.com/" target="_blank" rel="noopener" data-i18n="footerRudci">Developed by Rudci</a>
       </div>
@@ -566,8 +594,11 @@
         q2: "What happens after the 6 months?", a2: "Your subscription continues at 249.99 EGP a year. Don't want it? Cancel at least 24 hours before the 6 months end, in iPhone Settings > Apple ID > Subscriptions, and you pay nothing.",
         q3: 'Will it work for my car?', a3: 'The app has over 570 petrol and hybrid models. Each item in your schedule says if it is official, based on the manual, or an estimate. If we have no schedule for your model yet, you get a general one, marked as an estimate. Electric cars are not covered yet.',
         q4: 'Is my data safe?', a4: 'We don\'t sell your data or show you ads. Your receipt photos are private, and we don\'t store photos of your car licence. You can delete your account and your records anytime from the app. Read the <a href="/privacy">privacy policy</a>.',
+        andTitle: 'On Android? Be the first to know.', andSub: "We are working on it. Leave your email and we'll write to you when it's on Google Play.", andLabel: 'Your email', andBtn: 'Tell me',
+        andConsent: 'By tapping "Tell me" you agree that we email you about Carvalv for Android: an invitation to try it early, and the day it\'s live. Nothing else. <a href="/privacy">Privacy policy</a>',
+        andDone: "Done. We'll email you.", andBad: 'Check the email and try again.', andFail: "That didn't work. Try again in a bit.",
         ctaTitle: "Your car's history starts with the next service.", ctaSub: 'Download the app, add your car, and see what it needs.',
-        footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
+        footerCopy: '© 2026 · Built for Egyptian roads · carvalv.com', footerHelp: 'Help', footerPrivacy: 'Privacy Policy', footerRudci: 'Developed by Rudci',
       },
       ar: {
         navHow: 'بيشتغل إزاي', navFeatures: 'المميزات', navPricing: 'الأسعار', navFaq: 'أسئلة', navCta: 'حمّل التطبيق', storeBtn: 'حمّل التطبيق للآيفون',
@@ -608,8 +639,11 @@
         q2: "بعد الـ ٦ شهور هيحصل إيه؟", a2: "اشتراكك بيكمل بـ ٢٤٩٫٩٩ جنيه في السنة. مش عايز تكمل؟ الغيه قبل نهاية الـ ٦ شهور بـ ٢٤ ساعة على الأقل، من إعدادات الآيفون ← Apple ID ← الاشتراكات، ومش هتدفع حاجة.",
         q3: 'هيشتغل مع عربيتي؟', a3: 'التطبيق فيه أكتر من ٥٧٠ موديل بنزين وهايبرد. كل بند في جدولك مكتوب عليه رسمي، أو حسب الكتالوج، أو تقديري. ولو لسه معندناش جدول لموديلك، هتاخد جدول عام ومكتوب عليه إنه تقديري. العربيات الكهربا لسه مش موجودة.',
         q4: 'بياناتي في أمان؟', a4: 'مش بنبيع بياناتك ومفيش إعلانات. صور فواتيرك خاصة بيك، وصور رخصة العربية مش بنحفظها. تقدر تمسح حسابك وسجلاتك في أي وقت من التطبيق. اقرا <a href="/privacy">سياسة الخصوصية</a>.',
+        andTitle: 'موبايلك أندرويد؟ اعرف أول ما ينزل.', andSub: 'شغالين عليه. سيب إيميلك، ونبعتلك أول ما ينزل على Google Play.', andLabel: 'إيميلك', andBtn: 'عرّفوني',
+        andConsent: 'لما تدوس «عرّفوني»، إنت موافق نبعتلك إيميلات عن Carvalv للأندرويد بس: دعوة تجرّبه بدري، ويوم ما ينزل. <a href="/privacy">سياسة الخصوصية</a>',
+        andDone: 'تمام. هنبعتلك.', andBad: 'راجع الإيميل وجرّب تاني.', andFail: 'مانفعش دلوقتي. جرّب تاني بعد شوية.',
         ctaTitle: 'تاريخ عربيتك بيبدأ من الصيانة الجاية.', ctaSub: 'حمّل التطبيق، ضيف عربيتك، وشوف محتاجة إيه.',
-        footerCopy: '© ٢٠٢٦ · معمول لشوارع مصر · carvalv.com', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'من تطوير Rudci',
+        footerCopy: '© ٢٠٢٦ · معمول لشوارع مصر · carvalv.com', footerHelp: 'مساعدة', footerPrivacy: 'سياسة الخصوصية', footerRudci: 'من تطوير Rudci',
       }
     };
 
@@ -624,7 +658,7 @@
       });
       Object.assign(copy.ar, {
         storeNote: '٢٤٩٫٩٩ جنيه في السنة. تلغي في أي وقت.',
-        stat3n: '٢٤٩٫٩٩', stat3: 'جنيه في السنة',
+        stat3n: '249.99', stat3: 'جنيه في السنة',
         pFine: '٢٤٩٫٩٩ جنيه في السنة. بيتجدد كل سنة لحد ما تلغيه.',
         q2: 'الاشتراك بيمشي إزاي؟', a2: 'بتدفع ٢٤٩٫٩٩ جنيه لما تشترك، وبيتجدد كل سنة. مش عايز تجدد؟ الغيه قبل ميعاد التجديد بـ ٢٤ ساعة على الأقل، من إعدادات الآيفون ← Apple ID ← الاشتراكات. ولو اشتركت قبل ١ فبراير ٢٠٢٧، الـ ٦ شهور بتوعك زي ما هم.',
       });
@@ -718,6 +752,24 @@
     }
 
     if (attribution && attribution.ref) trackVisit(attribution.ref);
+
+    document.getElementById('android-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target, button = form.querySelector('button'), msg = document.getElementById('android-msg');
+      const t = copy[currentLang || 'en'];
+      button.disabled = true; msg.textContent = '';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/join_android_waitlist`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
+          body: JSON.stringify({ p_email: form.email.value, p_language: currentLang || 'en', p_ref: attribution?.ref ?? null }),
+        });
+        const err = res.ok ? null : await res.json().catch(() => ({}));
+        msg.textContent = res.ok ? t.andDone : err.code === '23514' ? t.andBad : t.andFail; // 23514 = not a valid email
+        if (res.ok) form.reset();
+      } catch { msg.textContent = t.andFail; }
+      button.disabled = false;
+    });
 
   </script>
 </body>

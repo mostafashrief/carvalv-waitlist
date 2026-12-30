@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>carvalv</title>
+  <meta name="description" content="Your car's service schedule and records, in one place." />
+  <meta property="og:title" content="carvalv" />
+  <meta property="og:description" content="Your car's service schedule and records, in one place." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box; background: #111110; color: #F4F2EE; font-family: Cairo, -apple-system, system-ui, sans-serif; text-align: center; }
+    a { display: block; width: 100%; max-width: 340px; box-sizing: border-box; padding: 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 17px; background: #FF7A1A; color: #111110; }
+    a.two { background: #222220; color: #F4F2EE; }
+    img { width: 56px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <!-- One link for every caption and bio: carvalv.com/app (add ?ref=name to see which post it came from).
+       iPhone opens the App Store. Android opens Google Play, or the waiting list until it is live. A computer opens the website. -->
+  <img src="/symbol-dark.png" alt="carvalv" />
+  <a id="ios" href="https://apps.apple.com/eg/app/carvalv/id6822267508">آيفون · iPhone</a>
+  <a id="android" class="two" href="/#android">أندرويد · Android</a>
+  <script>
+    // The day Android is live: set this to true. Nothing else changes.
+    const PLAY_LIVE = false;
+    // App Store Connect → Analytics → Campaigns shows this number. Until it is here, Apple can't count by link.
+    const APPLE_PROVIDER = '';
+
+    const clean = v => (v || '').toLowerCase().trim().replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+    const ref = clean(new URLSearchParams(location.search).get('ref'));
+
+    const ios = document.getElementById('ios'), android = document.getElementById('android');
+    if (APPLE_PROVIDER) ios.href += `?pt=${APPLE_PROVIDER}&ct=${ref || 'link'}&mt=8`;
+    android.href = PLAY_LIVE
+      ? 'https://play.google.com/store/apps/details?id=com.carvalv.app' + (ref ? '&referrer=' + encodeURIComponent(`utm_source=carvalv&utm_campaign=${ref}`) : '')
+      : '/' + (ref ? `?ref=${ref}` : '') + '#android';
+
+    // Same count as the website: one visit per browser per link name, no personal details.
+    if (ref) {
+      try {
+        const key = 'carvalv_visit_' + ref;
+        if (!localStorage.getItem(key)) {
+          const anon = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ4emlhdGt6d3B6b3lodW91bXhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MjQ0MDEsImV4cCI6MjA5NzIwMDQwMX0.lH-tNUJ1RbXEmFiUUhBuT9eVPDh0ZADTPbtUqn_awdE';
+          fetch('https://fxziatkzwpzoyhuoumxk.supabase.co/rest/v1/waitlist_visits', {
+            method: 'POST', keepalive: true,
+            headers: { 'Content-Type': 'application/json', apikey: anon, Authorization: `Bearer ${anon}`, Prefer: 'return=minimal' },
+            body: JSON.stringify({ ref, language: localStorage.getItem('carvalv_lang') }),
+          }).catch(() => {});
+          localStorage.setItem(key, '1');
+        }
+      } catch {}
+    }
+
+    const ua = navigator.userAgent;
+    if (/iPhone|iPod|iPad/.test(ua)) location.replace(ios.href);
+    else if (/Android/.test(ua)) location.replace(android.href);
+    else location.replace('/' + (ref ? `?ref=${ref}` : ''));
+  </script>
+</body>
+</html>
