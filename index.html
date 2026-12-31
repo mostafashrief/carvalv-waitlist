@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>carvalv — The past and future of your car, documented and planned.</title>
-  <meta name="description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone. Try it free." />
+  <meta name="description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone." />
   <meta name="apple-itunes-app" content="app-id=6822267508" />
   <meta name="theme-color" content="#111110" />
   <meta property="og:title" content="carvalv — The past and future of your car, documented and planned." />
-  <meta property="og:description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone. Try it free." />
+  <meta property="og:description" content="Document your car's past. Plan your car's future. All your maintenance in one place. Now on the App Store for iPhone." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -613,23 +613,22 @@
       }
     };
 
-    // The 6 free months end with 31 January 2027, Egypt time. From 1 February the page says 1 month by itself.
-    // The app (lib/trial.ts), App Store Connect and Google Play change on the same day.
+    // 6 months free ends with 31 January 2027, Egypt time. After it nothing is free (founder, 30 Dec 2026):
+    // from 1 February the page shows the price only, by itself. The app (lib/trial.ts) does the same.
     if (Date.now() >= Date.parse('2027-02-01T00:00:00+02:00')) {
       Object.assign(copy.en, {
-        storeNote: '1 month free, then 249.99 EGP a year. Cancel anytime.',
-        stat3n: '1', stat3: 'month free',
-        pOffer1: 'First month free', pOffer2: 'For every new subscriber',
-        pFine: '1 month free. Then 249.99 EGP a year.',
-        q2: 'What happens after the free month?', a2: "Your subscription continues at 249.99 EGP a year. Don't want it? Cancel at least 24 hours before the free month ends, in iPhone Settings > Apple ID > Subscriptions, and you pay nothing.",
+        storeNote: '249.99 EGP a year. Cancel anytime.',
+        stat3n: '249.99', stat3: 'EGP a year',
+        pFine: '249.99 EGP a year. Renews every year until you cancel.',
+        q2: 'How does the subscription work?', a2: "You pay 249.99 EGP when you subscribe, and it renews every year. Don't want to renew? Cancel at least 24 hours before the renewal date, in iPhone Settings > Apple ID > Subscriptions. If you subscribed before 1 February 2027, your 6 months stay as they are.",
       });
       Object.assign(copy.ar, {
-        storeNote: 'أول شهر مجانًا، وبعده ٢٤٩٫٩٩ جنيه في السنة. تلغي في أي وقت.',
-        stat3n: '1', stat3: 'شهر مجانًا',
-        pOffer1: 'أول شهر مجانًا', pOffer2: 'لكل مشترك جديد',
-        pFine: 'أول شهر مجانًا. وبعده ٢٤٩٫٩٩ جنيه في السنة.',
-        q2: 'بعد الشهر المجاني هيحصل إيه؟', a2: 'اشتراكك بيكمل بـ ٢٤٩٫٩٩ جنيه في السنة. مش عايز تكمل؟ الغيه قبل نهاية الشهر بـ ٢٤ ساعة على الأقل، من إعدادات الآيفون ← Apple ID ← الاشتراكات، ومش هتدفع حاجة.',
+        storeNote: '٢٤٩٫٩٩ جنيه في السنة. تلغي في أي وقت.',
+        stat3n: '249.99', stat3: 'جنيه في السنة',
+        pFine: '٢٤٩٫٩٩ جنيه في السنة. بيتجدد كل سنة لحد ما تلغيه.',
+        q2: 'الاشتراك بيمشي إزاي؟', a2: 'بتدفع ٢٤٩٫٩٩ جنيه لما تشترك، وبيتجدد كل سنة. مش عايز تجدد؟ الغيه قبل ميعاد التجديد بـ ٢٤ ساعة على الأقل، من إعدادات الآيفون ← Apple ID ← الاشتراكات. ولو اشتركت قبل ١ فبراير ٢٠٢٧، الـ ٦ شهور بتوعك زي ما هم.',
       });
+      document.querySelector('.plan-offer').remove();
       // Before a language is picked, the page shows the English text written in the HTML.
       document.querySelectorAll('[data-i18n]').forEach(el => { const s = copy.en[el.dataset.i18n]; if (s != null) el.textContent = s; });
     }
