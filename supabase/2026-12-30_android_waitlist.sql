@@ -1,4 +1,4 @@
--- Android waiting list for carvalv.com. NOT APPLIED YET: needs the founder's OK. Safe to run twice.
+-- Android waiting list for carvalv.com. Applied 31 Dec 2026. Safe to run twice.
 -- The website can only add an email through join_android_waitlist. Nobody can read the list from the website.
 create table if not exists public.android_waitlist (
   id uuid primary key default gen_random_uuid(),
